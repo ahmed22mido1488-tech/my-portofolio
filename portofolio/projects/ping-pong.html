@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ping Pong Game | Mohamed Ahmed Elazab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .pong-wrap { padding-block: 2.5rem 4rem; }
+    .pong-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    .pong-card { padding: clamp(1.1rem, 3vw, 1.75rem); display: grid; gap: 1.1rem; justify-items: center; }
+    .pong-hud { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .hud-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.9rem; }
+    .hud-pill { padding: 0.42rem 0.9rem; border-radius: var(--radius-sm); background: var(--bg-secondary); border: 1px solid var(--border-subtle); }
+    #pong-canvas { width: 100%; max-width: 760px; height: auto; background: #070b14; border: 2px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-glow); touch-action: none; cursor: none; }
+    .pong-controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="container pong-wrap">
+    <div class="pong-topbar">
+      <div>
+        <span class="section-eyebrow">Playable Browser Game &bull; HTML5 Canvas &amp; JS</span>
+        <h1 class="section-title">Cyber Ping Pong</h1>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch Theme" title="Toggle Theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn--secondary btn--sm">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+
+    <section class="card pong-card">
+      <div class="pong-hud">
+        <div class="hud-stats">
+          <span class="hud-pill">You: <strong id="score-player">0</strong></span>
+          <span class="hud-pill">Bot: <strong id="score-bot">0</strong></span>
+          <span class="hud-pill" id="pong-status">First to 7 wins!</span>
+        </div>
+        <div class="pong-controls">
+          <button type="button" class="filter-btn active" data-diff="normal">Normal</button>
+          <button type="button" class="filter-btn" data-diff="hard">Fast</button>
+          <button type="button" class="btn btn--primary btn--sm" id="pong-pause">Pause</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="pong-reset">Reset</button>
+        </div>
+      </div>
+
+      <canvas id="pong-canvas" width="760" height="440" aria-label="Ping Pong game table"></canvas>
+
+      <p style="color:var(--text-secondary); font-size:0.9rem; text-align:center;">
+        Move your paddle with your <strong>Mouse / Touch</strong> or <strong>W / S</strong> and <strong>Up / Down</strong> arrow keys.
+      </p>
+    </section>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script>
+    "use strict";
+    const canvas = document.getElementById("pong-canvas");
+    const ctx = canvas.getContext("2d");
+    const pScoreEl = document.getElementById("score-player");
+    const bScoreEl = document.getElementById("score-bot");
+    const statusEl = document.getElementById("pong-status");
+    const pauseBtn = document.getElementById("pong-pause");
+
+    const PADDLE_W = 14;
+    const PADDLE_H = 88;
+    const WIN_SCORE = 7;
+
+    let paused = false;
+    let gameOver = false;
+    let botSpeed = 3.6;
+    let keys = { up: false, down: false };
+    let lastPlayerY = canvas.height / 2 - PADDLE_H / 2;
+    let playerVy = 0;
+
+    const player = { x: 22, y: canvas.height / 2 - PADDLE_H / 2, score: 0 };
+    const bot = { x: canvas.width - 22 - PADDLE_W, y: canvas.height / 2 - PADDLE_H / 2, score: 0 };
+    const ball = { x: canvas.width / 2, y: canvas.height / 2, r: 10, vx: 4.1, vy: 2.2, speed: 4.4 };
+
+    const resetBall = (direction = 1) => {
+      ball.x = canvas.width / 2;
+      ball.y = canvas.height / 2;
+      ball.speed = 4.4;
+      const angle = (Math.random() * 0.6 - 0.3);
+      ball.vx = Math.cos(angle) * ball.speed * direction;
+      ball.vy = Math.sin(angle) * ball.speed;
+    };
+
+    const resetGame = () => {
+      player.score = 0;
+      bot.score = 0;
+      player.y = canvas.height / 2 - PADDLE_H / 2;
+      bot.y = canvas.height / 2 - PADDLE_H / 2;
+      lastPlayerY = player.y;
+      playerVy = 0;
+      gameOver = false;
+      paused = false;
+      pauseBtn.textContent = "Pause";
+      pScoreEl.textContent = "0";
+      bScoreEl.textContent = "0";
+      statusEl.textContent = "First to 7 wins!";
+      resetBall(Math.random() > 0.5 ? 1 : -1);
+    };
+
+    const clampPaddle = (p) => {
+      p.y = Math.max(8, Math.min(canvas.height - PADDLE_H - 8, p.y));
+    };
+
+    const update = () => {
+      if (paused || gameOver) return;
+
+      if (keys.up) player.y -= 10;
+      if (keys.down) player.y += 10;
+      clampPaddle(player);
+      playerVy = player.y - lastPlayerY;
+      lastPlayerY = player.y;
+
+      // Smooth realistic bot tracking
+      const botCenter = bot.y + PADDLE_H / 2;
+      const diff = ball.y - botCenter;
+      if (Math.abs(diff) > 6) {
+        bot.y += Math.sign(diff) * Math.min(botSpeed, Math.abs(diff) * 0.16);
+      }
+      clampPaddle(bot);
+
+      ball.x += ball.vx;
+      ball.y += ball.vy;
+
+      // Top & bottom wall bounce with realistic slight damping
+      if (ball.y - ball.r <= 0 || ball.y + ball.r >= canvas.height) {
+        ball.vy *= -0.98;
+        ball.y = Math.max(ball.r, Math.min(canvas.height - ball.r, ball.y));
+      }
+
+      // Player paddle collision (responsive + weighted spin transfer)
+      if (
+        ball.vx < 0 &&
+        ball.x - ball.r <= player.x + PADDLE_W &&
+        ball.x + ball.r >= player.x &&
+        ball.y >= player.y - 4 &&
+        ball.y <= player.y + PADDLE_H + 4
+      ) {
+        const hit = (ball.y - (player.y + PADDLE_H / 2)) / (PADDLE_H / 2);
+        const angle = hit * (Math.PI / 3.4);
+        ball.speed = Math.min(8.2, ball.speed + 0.18);
+        ball.vx = Math.cos(angle) * ball.speed;
+        ball.vy = Math.sin(angle) * ball.speed + playerVy * 0.14;
+        ball.x = player.x + PADDLE_W + ball.r;
+      }
+
+      // Bot paddle collision
+      if (
+        ball.vx > 0 &&
+        ball.x + ball.r >= bot.x &&
+        ball.x - ball.r <= bot.x + PADDLE_W &&
+        ball.y >= bot.y - 4 &&
+        ball.y <= bot.y + PADDLE_H + 4
+      ) {
+        const hit = (ball.y - (bot.y + PADDLE_H / 2)) / (PADDLE_H / 2);
+        const angle = hit * (Math.PI / 3.4);
+        ball.speed = Math.min(8.2, ball.speed + 0.18);
+        ball.vx = -Math.cos(angle) * ball.speed;
+        ball.vy = Math.sin(angle) * ball.speed;
+        ball.x = bot.x - ball.r;
+      }
+
+      // Scoring
+      if (ball.x < -ball.r) {
+        bot.score++;
+        bScoreEl.textContent = bot.score;
+        if (bot.score >= WIN_SCORE) {
+          gameOver = true;
+          statusEl.textContent = "Bot Wins! Press Reset to play again.";
+        } else {
+          resetBall(1);
+        }
+      } else if (ball.x > canvas.width + ball.r) {
+        player.score++;
+        pScoreEl.textContent = player.score;
+        if (player.score >= WIN_SCORE) {
+          gameOver = true;
+          statusEl.textContent = "You Win! Great match!";
+        } else {
+          resetBall(-1);
+        }
+      }
+    };
+
+    const draw = () => {
+      ctx.fillStyle = "#070b14";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Center dashed net
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+      ctx.setLineDash([10, 10]);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(canvas.width / 2, 0);
+      ctx.lineTo(canvas.width / 2, canvas.height);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Paddles
+      ctx.fillStyle = "#06b6d4";
+      ctx.fillRect(player.x, player.y, PADDLE_W, PADDLE_H);
+
+      ctx.fillStyle = "#8b5cf6";
+      ctx.fillRect(bot.x, bot.y, PADDLE_W, PADDLE_H);
+
+      // Ball with subtle glow
+      ctx.save();
+      ctx.shadowColor = "#38bdf8";
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = "#f1f5f9";
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      if (paused || gameOver) {
+        ctx.fillStyle = "rgba(7, 11, 20, 0.65)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = "bold 28px Poppins, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(gameOver ? statusEl.textContent : "PAUSED", canvas.width / 2, canvas.height / 2);
+      }
+    };
+
+    const loop = () => {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    };
+
+    const movePaddleTo = (clientY) => {
+      const rect = canvas.getBoundingClientRect();
+      const y = (clientY - rect.top) * (canvas.height / rect.height);
+      player.y = y - PADDLE_H / 2;
+      clampPaddle(player);
+    };
+
+    canvas.addEventListener("mousemove", (e) => movePaddleTo(e.clientY));
+    canvas.addEventListener("touchmove", (e) => {
+      e.preventDefault();
+      movePaddleTo(e.touches[0].clientY);
+    }, { passive: false });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") { e.preventDefault(); keys.up = true; }
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") { e.preventDefault(); keys.down = true; }
+    });
+    document.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.up = false;
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") keys.down = false;
+    });
+
+    document.querySelectorAll("[data-diff]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-diff]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        botSpeed = btn.dataset.diff === "hard" ? 5.2 : 3.6;
+      });
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      if (gameOver) return;
+      paused = !paused;
+      pauseBtn.textContent = paused ? "Resume" : "Pause";
+    });
+    document.getElementById("pong-reset").addEventListener("click", resetGame);
+
+    resetGame();
+    loop();
+  </script>
+</body>
+</html>

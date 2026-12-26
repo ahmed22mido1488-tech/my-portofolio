@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python &amp; Tech Trivia Challenge | Mohamed Ahmed Elazab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .quiz-wrap { padding-block: 2.5rem 4rem; max-width: 780px; }
+    .quiz-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    .quiz-card { padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1.25rem; }
+    .quiz-hud { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.88rem; }
+    .hud-pill { padding: 0.4rem 0.85rem; border-radius: var(--radius-sm); background: var(--bg-secondary); border: 1px solid var(--border-subtle); }
+    .quiz-options { display: grid; gap: 0.75rem; }
+    .quiz-opt { width: 100%; text-align: left; padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-secondary); cursor: pointer; font-weight: 500; transition: border-color var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast); }
+    .quiz-opt:hover:not(:disabled) { transform: translateX(4px); border-color: var(--accent-cyan); }
+    .quiz-opt.is-correct { background: rgba(16,185,129,0.2); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+    .quiz-opt.is-wrong { background: rgba(239,68,68,0.18); border-color: var(--accent-danger); color: var(--accent-danger); }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="container quiz-wrap">
+    <div class="quiz-topbar">
+      <div>
+        <span class="section-eyebrow">Interactive Knowledge Game &bull; Python / AI / Tech</span>
+        <h1 class="section-title">Python &amp; Tech Trivia</h1>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch Theme" title="Toggle Theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn--secondary btn--sm">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+
+    <section class="card quiz-card">
+      <div class="quiz-hud">
+        <span class="hud-pill">Question: <strong id="q-num">1</strong> / 8</span>
+        <span class="hud-pill">Score: <strong id="q-score">0</strong></span>
+        <span class="hud-pill">Streak: <strong id="q-streak">0</strong></span>
+      </div>
+
+      <h2 class="about__subheading" id="q-text">Loading question...</h2>
+      <div class="quiz-options" id="q-options"></div>
+      <p id="q-feedback" style="min-height:1.4em; font-size:0.92rem; color:var(--text-secondary);"></p>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn--primary btn--sm" id="q-next" hidden>Next Question &rarr;</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="q-restart">Restart Quiz</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script>
+    "use strict";
+    const questions = [
+      { q: "In Python, which keyword is used to define a class for Object-Oriented Programming (OOP)?", opts: ["def", "class", "object", "struct"], ans: 1, exp: "Python uses the 'class' keyword to define a blueprint for objects." },
+      { q: "Which method runs automatically when a new Python object is created from a class?", opts: ["__start__()", "__init__()", "__main__()", "__create__()"], ans: 1, exp: "__init__() is the constructor method in Python classes." },
+      { q: "What does HTML stand for?", opts: ["HyperText Markup Language", "High Tech Machine Language", "Hyperlink Text Management", "Home Tool Markup Logic"], ans: 0, exp: "HTML stands for HyperText Markup Language." },
+      { q: "Which Arduino function runs repeatedly in a continuous loop?", opts: ["setup()", "repeat()", "loop()", "main()"], ans: 2, exp: "setup() runs once at startup, while loop() runs continuously." },
+      { q: "In JavaScript, which method selects an element by its CSS ID?", opts: ["document.getElementById()", "document.findId()", "window.selectId()", "document.queryAll()"], ans: 0, exp: "document.getElementById('id') targets an element by its ID." },
+      { q: "Which Python data type stores ordered, changeable items inside square brackets []?", opts: ["Tuple", "Set", "List", "Dictionary"], ans: 2, exp: "A Python list uses square brackets [] and is mutable." },
+      { q: "In Scratch, what type of blocks are used to trigger actions when the green flag is clicked?", opts: ["Motion blocks", "Event blocks", "Looks blocks", "Operators"], ans: 1, exp: "Event blocks (like 'when green flag clicked') start scripts." },
+      { q: "What does CSS control on a web page?", opts: ["Database queries", "Server routing", "Visual styling and layout", "Hardware interrupts"], ans: 2, exp: "CSS controls colors, typography, spacing, and responsive layout." }
+    ];
+
+    let idx = 0, score = 0, streak = 0;
+    const numEl = document.getElementById("q-num");
+    const scoreEl = document.getElementById("q-score");
+    const streakEl = document.getElementById("q-streak");
+    const textEl = document.getElementById("q-text");
+    const optsEl = document.getElementById("q-options");
+    const fbEl = document.getElementById("q-feedback");
+    const nextBtn = document.getElementById("q-next");
+
+    const render = () => {
+      if (idx >= questions.length) {
+        numEl.textContent = questions.length;
+        textEl.textContent = `Quiz Complete! Final Score: ${score} / ${questions.length * 10}`;
+        optsEl.replaceChildren();
+        fbEl.textContent = "Great job practicing Python, Web, Scratch, and Arduino fundamentals!";
+        nextBtn.hidden = true;
+        return;
+      }
+      const item = questions[idx];
+      numEl.textContent = idx + 1;
+      textEl.textContent = item.q;
+      fbEl.textContent = "";
+      nextBtn.hidden = true;
+      optsEl.replaceChildren();
+
+      item.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => choose(i, btn));
+        optsEl.appendChild(btn);
+      });
+    };
+
+    const choose = (i, btn) => {
+      const item = questions[idx];
+      const all = optsEl.querySelectorAll("button");
+      all.forEach((b) => (b.disabled = true));
+      if (i === item.ans) {
+        btn.classList.add("is-correct");
+        score += 10;
+        streak++;
+        fbEl.textContent = "Correct! " + item.exp;
+      } else {
+        btn.classList.add("is-wrong");
+        all[item.ans].classList.add("is-correct");
+        streak = 0;
+        fbEl.textContent = "Not quite — " + item.exp;
+      }
+      scoreEl.textContent = score;
+      streakEl.textContent = streak;
+      nextBtn.hidden = false;
+    };
+
+    nextBtn.addEventListener("click", () => { idx++; render(); });
+    document.getElementById("q-restart").addEventListener("click", () => {
+      idx = 0; score = 0; streak = 0;
+      scoreEl.textContent = "0"; streakEl.textContent = "0";
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

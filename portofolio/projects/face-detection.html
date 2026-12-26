@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Face Detection Demo | Mohamed Ahmed Elazab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .cv-wrap { padding-block: 2.5rem 4rem; }
+    .cv-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    .cv-card { padding: 1.5rem; display: grid; gap: 1rem; justify-items: center; }
+    #face-canvas { width: 100%; max-width: 720px; height: auto; background: #070b14; border: 2px solid var(--border-strong); border-radius: var(--radius-md); }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="container cv-wrap">
+    <div class="cv-topbar">
+      <div>
+        <span class="section-eyebrow">Interactive Computer Vision Demo &bull; Python / OpenCV</span>
+        <h1 class="section-title">Face Detection Scanner Demo</h1>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch Theme" title="Toggle Theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn--secondary btn--sm">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+
+    <section class="card cv-card">
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap; justify-content:center;">
+        <button type="button" class="btn btn--primary btn--sm" id="scan-toggle">Toggle Grayscale Filter</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="cam-btn">Enable Webcam Feed</button>
+      </div>
+      <video id="cam-video" playsinline muted hidden></video>
+      <canvas id="face-canvas" width="720" height="420" aria-label="Face detection bounding box visualizer"></canvas>
+      <p style="color:var(--text-secondary); font-size:0.9rem; text-align:center;">
+        Demonstrates OpenCV-style grayscale preprocessing and bounding-box face detection scanning. Move your cursor to test target tracking or toggle your webcam.
+      </p>
+    </section>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script>
+    "use strict";
+    const canvas = document.getElementById("face-canvas");
+    const ctx = canvas.getContext("2d");
+    const video = document.getElementById("cam-video");
+    let grayscale = false;
+    let camActive = false;
+    let scanY = 0;
+    let target = { x: 360, y: 210 };
+
+    const drawBox = (x, y, size, label) => {
+      const h = size / 2;
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 2.5;
+      const c = 18;
+      // Corner brackets
+      ctx.beginPath();
+      ctx.moveTo(x - h, y - h + c); ctx.lineTo(x - h, y - h); ctx.lineTo(x - h + c, y - h);
+      ctx.moveTo(x + h - c, y - h); ctx.lineTo(x + h, y - h); ctx.lineTo(x + h, y - h + c);
+      ctx.moveTo(x - h, y + h - c); ctx.lineTo(x - h, y + h); ctx.lineTo(x - h + c, y + h);
+      ctx.moveTo(x + h - c, y + h); ctx.lineTo(x + h, y + h); ctx.lineTo(x + h, y + h - c);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(16,185,129,0.85)";
+      ctx.fillRect(x - h, y - h - 22, 128, 20);
+      ctx.fillStyle = "#070b14";
+      ctx.font = "bold 11px JetBrains Mono, monospace";
+      ctx.fillText(label, x - h + 6, y - h - 8);
+    };
+
+    const draw = () => {
+      ctx.filter = grayscale ? "grayscale(100%) contrast(120%)" : "none";
+      if (camActive && video.readyState >= 2) {
+        ctx.save();
+        ctx.translate(canvas.width, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = "#070b14";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        // Stylized face silhouette
+        ctx.strokeStyle = "#8b5cf6";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(target.x, target.y, 58, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#06b6d4";
+        ctx.beginPath(); ctx.arc(target.x - 20, target.y - 12, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(target.x + 20, target.y - 12, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(target.x, target.y + 10, 22, 0.2, Math.PI - 0.2); ctx.stroke();
+      }
+      ctx.filter = "none";
+
+      // Scanline
+      scanY = (scanY + 2.5) % canvas.height;
+      ctx.strokeStyle = "rgba(6,182,212,0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, scanY); ctx.lineTo(canvas.width, scanY); ctx.stroke();
+
+      drawBox(target.x, target.y, 165, "FACE_DETECTED");
+      requestAnimationFrame(draw);
+    };
+
+    canvas.addEventListener("mousemove", (e) => {
+      const r = canvas.getBoundingClientRect();
+      target.x = (e.clientX - r.left) * (canvas.width / r.width);
+      target.y = (e.clientY - r.top) * (canvas.height / r.height);
+    });
+
+    document.getElementById("scan-toggle").addEventListener("click", (e) => {
+      grayscale = !grayscale;
+      e.target.textContent = grayscale ? "Switch to Color Feed" : "Toggle Grayscale Filter";
+    });
+
+    document.getElementById("cam-btn").addEventListener("click", async (e) => {
+      if (camActive) {
+        video.srcObject?.getTracks().forEach((t) => t.stop());
+        camActive = false;
+        e.target.textContent = "Enable Webcam Feed";
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        await video.play();
+        camActive = true;
+        e.target.textContent = "Stop Webcam";
+      } catch {
+        e.target.textContent = "Webcam Unavailable (Using Canvas)";
+      }
+    });
+
+    draw();
+  </script>
+</body>
+</html>

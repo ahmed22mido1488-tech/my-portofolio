@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Brick Breaker | Mohamed Ahmed Elazab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .game-wrap { padding-block: 2.5rem 4rem; }
+    .game-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    .game-card { padding: clamp(1.1rem, 3vw, 1.75rem); display: grid; gap: 1.1rem; justify-items: center; }
+    .game-hud { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .hud-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.9rem; }
+    .hud-pill { padding: 0.42rem 0.9rem; border-radius: var(--radius-sm); background: var(--bg-secondary); border: 1px solid var(--border-subtle); }
+    #bb-canvas { width: 100%; max-width: 760px; height: auto; background: #070b14; border: 2px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-glow); touch-action: none; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="container game-wrap">
+    <div class="game-topbar">
+      <div>
+        <span class="section-eyebrow">Playable Browser Game &bull; HTML5 Canvas &amp; JS</span>
+        <h1 class="section-title">Neon Brick Breaker</h1>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch Theme" title="Toggle Theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn--secondary btn--sm">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+
+    <section class="card game-card">
+      <div class="game-hud">
+        <div class="hud-stats">
+          <span class="hud-pill">Score: <strong id="bb-score">0</strong></span>
+          <span class="hud-pill">Lives: <strong id="bb-lives">3</strong></span>
+          <span class="hud-pill">Level: <strong id="bb-level">1</strong></span>
+        </div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn--primary btn--sm" id="bb-pause">Pause</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="bb-reset">Restart</button>
+        </div>
+      </div>
+
+      <canvas id="bb-canvas" width="760" height="460" aria-label="Brick Breaker game canvas"></canvas>
+      <p style="color:var(--text-secondary); font-size:0.9rem; text-align:center;">
+        Move the paddle with your <strong>Mouse / Touch</strong> or <strong>Left / Right</strong> arrow keys to break all the neon bricks!
+      </p>
+    </section>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script>
+    "use strict";
+    const canvas = document.getElementById("bb-canvas");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("bb-score");
+    const livesEl = document.getElementById("bb-lives");
+    const levelEl = document.getElementById("bb-level");
+    const pauseBtn = document.getElementById("bb-pause");
+
+    const colors = ["#8b5cf6", "#3b82f6", "#06b6d4", "#10b981", "#f59e0b"];
+    const paddle = { w: 112, h: 14, x: 324, y: canvas.height - 28 };
+    const ball = { x: 380, y: canvas.height - 46, r: 8, vx: 4.5, vy: -4.8 };
+    let bricks = [], score = 0, lives = 3, level = 1, paused = false, over = false;
+    let keys = { left: false, right: false };
+
+    const buildBricks = () => {
+      bricks = [];
+      const rows = Math.min(6, 4 + level - 1);
+      const cols = 9;
+      const pad = 10;
+      const offsetX = 28;
+      const offsetY = 48;
+      const bw = (canvas.width - offsetX * 2 - pad * (cols - 1)) / cols;
+      const bh = 22;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          bricks.push({
+            x: offsetX + c * (bw + pad),
+            y: offsetY + r * (bh + pad),
+            w: bw,
+            h: bh,
+            alive: true,
+            color: colors[r % colors.length]
+          });
+        }
+      }
+    };
+
+    const resetBall = () => {
+      paddle.x = (canvas.width - paddle.w) / 2;
+      ball.x = canvas.width / 2;
+      ball.y = paddle.y - ball.r - 2;
+      const speedBoost = 1 + (level - 1) * 0.12;
+      ball.vx = (Math.random() > 0.5 ? 1 : -1) * 4.4 * speedBoost;
+      ball.vy = -4.8 * speedBoost;
+    };
+
+    const restartGame = () => {
+      score = 0; lives = 3; level = 1; paused = false; over = false;
+      pauseBtn.textContent = "Pause";
+      scoreEl.textContent = "0"; livesEl.textContent = "3"; levelEl.textContent = "1";
+      buildBricks();
+      resetBall();
+    };
+
+    const update = () => {
+      if (paused || over) return;
+      if (keys.left) paddle.x -= 8;
+      if (keys.right) paddle.x += 8;
+      paddle.x = Math.max(8, Math.min(canvas.width - paddle.w - 8, paddle.x));
+
+      ball.x += ball.vx;
+      ball.y += ball.vy;
+
+      if (ball.x - ball.r <= 0 || ball.x + ball.r >= canvas.width) {
+        ball.vx *= -1;
+        ball.x = Math.max(ball.r, Math.min(canvas.width - ball.r, ball.x));
+      }
+      if (ball.y - ball.r <= 0) {
+        ball.vy *= -1;
+        ball.y = ball.r;
+      }
+
+      // Paddle bounce
+      if (ball.vy > 0 && ball.y + ball.r >= paddle.y && ball.y - ball.r <= paddle.y + paddle.h && ball.x >= paddle.x - 4 && ball.x <= paddle.x + paddle.w + 4) {
+        const hit = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+        const speed = Math.hypot(ball.vx, ball.vy);
+        const angle = hit * (Math.PI / 3);
+        ball.vx = Math.sin(angle) * speed;
+        ball.vy = -Math.cos(angle) * speed;
+        ball.y = paddle.y - ball.r;
+      }
+
+      // Bricks collision
+      let remaining = 0;
+      for (const b of bricks) {
+        if (!b.alive) continue;
+        remaining++;
+        if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
+          b.alive = false;
+          remaining--;
+          score += 15;
+          scoreEl.textContent = score;
+          ball.vy *= -1;
+          break;
+        }
+      }
+
+      if (remaining === 0) {
+        level++;
+        levelEl.textContent = level;
+        buildBricks();
+        resetBall();
+      }
+
+      if (ball.y - ball.r > canvas.height) {
+        lives--;
+        livesEl.textContent = lives;
+        if (lives <= 0) {
+          over = true;
+        } else {
+          resetBall();
+        }
+      }
+    };
+
+    const draw = () => {
+      ctx.fillStyle = "#070b14";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      bricks.forEach((b) => {
+        if (!b.alive) return;
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x, b.y, b.w, b.h);
+      });
+
+      ctx.fillStyle = "#06b6d4";
+      ctx.fillRect(paddle.x, paddle.y, paddle.w, paddle.h);
+
+      ctx.save();
+      ctx.shadowColor = "#38bdf8";
+      ctx.shadowBlur = 12;
+      ctx.fillStyle = "#f1f5f9";
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      if (paused || over) {
+        ctx.fillStyle = "rgba(7,11,20,0.68)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = "bold 28px Poppins, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(over ? `Game Over! Score: ${score}` : "PAUSED", canvas.width / 2, canvas.height / 2);
+      }
+    };
+
+    const loop = () => { update(); draw(); requestAnimationFrame(loop); };
+
+    const moveTo = (clientX) => {
+      const r = canvas.getBoundingClientRect();
+      const x = (clientX - r.left) * (canvas.width / r.width);
+      paddle.x = Math.max(8, Math.min(canvas.width - paddle.w - 8, x - paddle.w / 2));
+    };
+    canvas.addEventListener("mousemove", (e) => moveTo(e.clientX));
+    canvas.addEventListener("touchmove", (e) => { e.preventDefault(); moveTo(e.touches[0].clientX); }, { passive: false });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = true;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = true;
+    });
+    document.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") keys.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") keys.right = false;
+    });
+
+    pauseBtn.addEventListener("click", () => {
+      if (over) return;
+      paused = !paused;
+      pauseBtn.textContent = paused ? "Resume" : "Pause";
+    });
+    document.getElementById("bb-reset").addEventListener("click", restartGame);
+
+    restartGame();
+    loop();
+  </script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Cyber Bot | Mohamed Ahmed Elazab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .game-wrap { padding-block: 2.5rem 4rem; }
+    .game-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    .game-card { padding: clamp(1.1rem, 3vw, 1.75rem); display: grid; gap: 1.1rem; justify-items: center; }
+    .game-hud { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .hud-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.9rem; }
+    .hud-pill { padding: 0.42rem 0.9rem; border-radius: var(--radius-sm); background: var(--bg-secondary); border: 1px solid var(--border-subtle); }
+    #flappy-canvas { width: 100%; max-width: 720px; height: auto; background: #070b14; border: 2px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-glow); touch-action: manipulation; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="container game-wrap">
+    <div class="game-topbar">
+      <div>
+        <span class="section-eyebrow">Playable Arcade Game &bull; HTML5 Canvas &amp; JS</span>
+        <h1 class="section-title">Flappy Cyber Bot</h1>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch Theme" title="Toggle Theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn--secondary btn--sm">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+
+    <section class="card game-card">
+      <div class="game-hud">
+        <div class="hud-stats">
+          <span class="hud-pill">Score: <strong id="fl-score">0</strong></span>
+          <span class="hud-pill">Best: <strong id="fl-best">0</strong></span>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm" id="fl-reset">Restart</button>
+      </div>
+      <canvas id="flappy-canvas" width="720" height="420" aria-label="Flappy Cyber Bot game canvas"></canvas>
+      <p style="color:var(--text-secondary); font-size:0.9rem; text-align:center;">
+        Press <strong>Space</strong>, <strong>Up Arrow</strong>, or <strong>Click / Tap</strong> anywhere on the arena to boost through the neon gates!
+      </p>
+    </section>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script>
+    "use strict";
+    const canvas = document.getElementById("flappy-canvas");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("fl-score");
+    const bestEl = document.getElementById("fl-best");
+
+    let bot, pipes, score, best = 0, frame, started, over;
+
+    const reset = () => {
+      bot = { x: 140, y: 210, vy: 0, r: 15 };
+      pipes = [];
+      score = 0;
+      frame = 0;
+      started = false;
+      over = false;
+      scoreEl.textContent = "0";
+    };
+
+    const flap = () => {
+      if (over) { reset(); return; }
+      started = true;
+      bot.vy = -6.6;
+    };
+
+    const update = () => {
+      if (!started || over) return;
+      frame++;
+      bot.vy += 0.34;
+      bot.y += bot.vy;
+
+      if (frame % 95 === 0) {
+        const gap = 128;
+        const topH = 52 + Math.random() * (canvas.height - gap - 104);
+        pipes.push({ x: canvas.width + 20, w: 54, top: topH, gap, passed: false });
+      }
+
+      for (let i = pipes.length - 1; i >= 0; i--) {
+        const p = pipes[i];
+        p.x -= 3.2;
+        if (!p.passed && p.x + p.w < bot.x) {
+          p.passed = true;
+          score++;
+          if (score > best) best = score;
+          scoreEl.textContent = score;
+          bestEl.textContent = best;
+        }
+        const hitX = bot.x + bot.r > p.x && bot.x - bot.r < p.x + p.w;
+        const hitY = bot.y - bot.r < p.top || bot.y + bot.r > p.top + p.gap;
+        if (hitX && hitY) over = true;
+        if (p.x + p.w < -10) pipes.splice(i, 1);
+      }
+
+      if (bot.y - bot.r < 0 || bot.y + bot.r > canvas.height) over = true;
+    };
+
+    const draw = () => {
+      ctx.fillStyle = "#070b14";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Pipes
+      pipes.forEach((p) => {
+        ctx.fillStyle = "rgba(139,92,246,0.28)";
+        ctx.strokeStyle = "#8b5cf6";
+        ctx.lineWidth = 2;
+        ctx.fillRect(p.x, 0, p.w, p.top);
+        ctx.strokeRect(p.x, 0, p.w, p.top);
+        const bottomY = p.top + p.gap;
+        ctx.fillRect(p.x, bottomY, p.w, canvas.height - bottomY);
+        ctx.strokeRect(p.x, bottomY, p.w, canvas.height - bottomY);
+      });
+
+      // Cyber Bot
+      ctx.save();
+      ctx.translate(bot.x, bot.y);
+      ctx.fillStyle = "#06b6d4";
+      ctx.beginPath(); ctx.arc(0, 0, bot.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#070b14";
+      ctx.fillRect(3, -5, 8, 5);
+      ctx.restore();
+
+      if (!started || over) {
+        ctx.fillStyle = "rgba(7,11,20,0.6)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#f1f5f9";
+        ctx.font = "bold 26px Poppins, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(over ? `Game Over! Score: ${score} — Tap to Retry` : "Tap or Press Space to Fly!", canvas.width / 2, canvas.height / 2);
+      }
+    };
+
+    const loop = () => { update(); draw(); requestAnimationFrame(loop); };
+    canvas.addEventListener("pointerdown", (e) => { e.preventDefault(); flap(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space" || e.key === "ArrowUp") { e.preventDefault(); flap(); }
+    });
+    document.getElementById("fl-reset").addEventListener("click", reset);
+
+    reset();
+    loop();
+  </script>
+</body>
+</html>

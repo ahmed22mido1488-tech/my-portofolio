@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Mohamed Ahmed Elazab — Beginner Programmer, Python Developer, and Technology Enthusiast from Egypt. Learning Today, Building Tomorrow." />
+  <meta name="author" content="Mohamed Ahmed Elazab" />
+  <title>Mohamed Ahmed Elazab | Beginner Programmer &amp; Python Developer</title>
+
+  <!-- Google Fonts: Inter, Poppins, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Skip to Main Content for Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Ambient Background Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--blue" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--purple" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       NAVIGATION BAR
+  ========================================================= -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand" aria-label="Mohamed Ahmed Elazab Home">
+        <span class="brand__mark" aria-hidden="true">ME</span>
+        <span class="brand__text">
+          <span class="brand__name">Mohamed Elazab</span>
+          <span class="brand__role">Developer Portfolio</span>
+        </span>
+      </a>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about">About Me</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#journey" class="nav-link" data-section="journey">Learning Journey</a></li>
+          <li><a href="#certificates" class="nav-link" data-section="certificates">Certificates</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to Light Mode"
+          aria-pressed="false"
+          title="Toggle Dark/Light Theme"
+        >
+          <!-- Sun icon (shown in dark mode to switch to light) -->
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode to switch to dark) -->
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-controls="nav-menu"
+          aria-expanded="false"
+          aria-label="Open navigation menu"
+        >
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
+    </nav>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================= -->
+    <section class="hero section" id="home" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="hero__meta">
+            <span class="status-pill">
+              <span class="status-pill__dot" aria-hidden="true"></span>
+              Based in Egypt &bull; Learning &amp; Building
+            </span>
+          </div>
+
+          <h1 class="hero__title" id="hero-title">
+            Hi, I&apos;m <span class="gradient-text">Mohamed Ahmed Elazab</span>
+          </h1>
+
+          <p class="hero__role">
+            Beginner Programmer <span class="divider" aria-hidden="true">|</span>
+            Python Developer <span class="divider" aria-hidden="true">|</span>
+            Technology Enthusiast
+          </p>
+
+          <p class="hero__tagline">
+            <span class="code-prompt" aria-hidden="true">&gt;_</span>
+            &ldquo;Learning Today, Building Tomorrow.&rdquo;
+          </p>
+
+          <p class="hero__intro">
+            I&apos;m a passionate programmer exploring Python, Artificial Intelligence, Computer Vision, and Software Development. I enjoy building creative projects and transforming ideas into practical solutions.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary">
+              <span>View My Projects</span>
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--secondary">
+              <span>Contact Me</span>
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero__badges" aria-label="Core Technologies">
+            <span class="tech-badge">
+              <span class="tech-badge__dot tech-badge__dot--blue" aria-hidden="true"></span>
+              Python
+            </span>
+            <span class="tech-badge">
+              <span class="tech-badge__dot tech-badge__dot--purple" aria-hidden="true"></span>
+              AI
+            </span>
+            <span class="tech-badge">
+              <span class="tech-badge__dot tech-badge__dot--cyan" aria-hidden="true"></span>
+              OpenCV
+            </span>
+            <span class="tech-badge">
+              <span class="tech-badge__dot tech-badge__dot--emerald" aria-hidden="true"></span>
+              Arduino
+            </span>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal">
+          <!-- Developer Avatar Placeholder + Code Window -->
+          <div class="hero-card">
+            <div class="hero-card__header">
+              <div class="window-dots" aria-hidden="true">
+                <span class="window-dot window-dot--red"></span>
+                <span class="window-dot window-dot--yellow"></span>
+                <span class="window-dot window-dot--green"></span>
+              </div>
+              <span class="hero-card__filename">developer_profile.py</span>
+            </div>
+
+            <div class="avatar-placeholder">
+              <div class="avatar-placeholder__ring" aria-hidden="true"></div>
+              <div class="avatar-placeholder__inner">
+                <svg class="avatar-placeholder__img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Graphic illustration of a creative developer wearing glasses">
+                  <defs>
+                    <radialGradient id="heroBgGrad" cx="50%" cy="42%" r="62%">
+                      <stop offset="0%" stop-color="#18233c" />
+                      <stop offset="55%" stop-color="#0e1424" />
+                      <stop offset="100%" stop-color="#080b12" />
+                    </radialGradient>
+                    <linearGradient id="heroSkinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f2c4a2" />
+                      <stop offset="65%" stop-color="#e2a882" />
+                      <stop offset="100%" stop-color="#c98863" />
+                    </linearGradient>
+                    <linearGradient id="heroHairGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                      <stop offset="0%" stop-color="#2c3549" />
+                      <stop offset="55%" stop-color="#191f2c" />
+                      <stop offset="100%" stop-color="#0f131c" />
+                    </linearGradient>
+                    <linearGradient id="heroJacketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#253047" />
+                      <stop offset="50%" stop-color="#171e2e" />
+                      <stop offset="100%" stop-color="#101522" />
+                    </linearGradient>
+                    <linearGradient id="heroLensSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.22" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="400" height="400" fill="url(#heroBgGrad)" />
+                  <g stroke="#06b6d4" stroke-width="1.6" stroke-opacity="0.45" fill="none" stroke-linecap="round">
+                    <path d="M18 140 H66 L86 160 H108" />
+                    <path d="M382 134 H334 L314 154 H292" stroke="#8b5cf6" />
+                    <circle cx="108" cy="160" r="3" fill="#06b6d4" />
+                    <circle cx="292" cy="154" r="3" fill="#8b5cf6" />
+                  </g>
+                  <g font-family="JetBrains Mono, Consolas, monospace" font-weight="700" font-size="18" opacity="0.7">
+                    <text x="38" y="112" fill="#06b6d4">&lt;/&gt;</text>
+                    <text x="328" y="108" fill="#8b5cf6">{ }</text>
+                  </g>
+                  <path d="M76 400 C80 326 116 286 164 276 L236 276 C284 286 320 326 324 400 Z" fill="url(#heroJacketGrad)" />
+                  <path d="M80 398 C84 330 118 290 162 278" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round" />
+                  <path d="M320 398 C316 330 282 290 238 278" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-opacity="0.75" stroke-linecap="round" />
+                  <path d="M162 276 Q200 314 238 276 L232 340 Q200 356 168 340 Z" fill="#0c101a" />
+                  <path d="M174 230 L174 282 Q200 302 226 282 L226 230 Z" fill="#d99b76" />
+                  <ellipse cx="144" cy="184" rx="10" ry="17" fill="#d99b76" />
+                  <ellipse cx="256" cy="184" rx="10" ry="17" fill="#d99b76" />
+                  <path d="M146 160 C146 112 254 112 254 160 C254 208 232 248 200 252 C168 248 146 208 146 160 Z" fill="url(#heroSkinGrad)" />
+                  <path d="M142 164 C138 122 156 84 202 82 C244 80 264 114 258 164 C254 142 246 124 232 118 C210 112 184 116 166 126 C152 134 147 148 142 164 Z" fill="url(#heroHairGrad)" />
+                  <path d="M161 157 Q175 151 189 156" fill="none" stroke="#1e2433" stroke-width="4" stroke-linecap="round" />
+                  <path d="M211 156 Q225 151 239 157" fill="none" stroke="#1e2433" stroke-width="4" stroke-linecap="round" />
+                  <ellipse cx="176" cy="175" rx="10" ry="7" fill="#ffffff" />
+                  <circle cx="177" cy="175" r="4.6" fill="#1e293b" />
+                  <circle cx="178.5" cy="173.5" r="1.6" fill="#ffffff" />
+                  <ellipse cx="224" cy="175" rx="10" ry="7" fill="#ffffff" />
+                  <circle cx="223" cy="175" r="4.6" fill="#1e293b" />
+                  <circle cx="224.5" cy="173.5" r="1.6" fill="#ffffff" />
+                  <path d="M200 174 L196 198 Q200 203 206 199" fill="none" stroke="#b97855" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M184 218 Q200 227 216 218" fill="none" stroke="#9f5b3f" stroke-width="2.6" stroke-linecap="round" />
+                  <line x1="145" y1="172" x2="155" y2="174" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+                  <line x1="245" y1="174" x2="255" y2="172" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+                  <rect x="155" y="160" width="38" height="29" rx="9" fill="url(#heroLensSheen)" stroke="#1e293b" stroke-width="3.2" />
+                  <rect x="156.5" y="161.5" width="35" height="26" rx="7.5" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.6" />
+                  <rect x="207" y="160" width="38" height="29" rx="9" fill="url(#heroLensSheen)" stroke="#1e293b" stroke-width="3.2" />
+                  <rect x="208.5" y="161.5" width="35" height="26" rx="7.5" fill="none" stroke="#a78bfa" stroke-width="1" stroke-opacity="0.6" />
+                  <path d="M193 171 Q200 166 207 171" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round" />
+                </svg>
+                <span class="avatar-placeholder__initials">ME</span>
+              </div>
+              <span class="avatar-placeholder__caption">Mohamed Ahmed Elazab &bull; Creative Dev</span>
+            </div>
+
+            <pre class="code-snippet" aria-label="Python profile snippet"><code><span class="tok-kw">class</span> <span class="tok-cls">Developer</span>:
+    name = <span class="tok-str">"Mohamed Ahmed Elazab"</span>
+    location = <span class="tok-str">"Egypt"</span>
+    academy = <span class="tok-str">"ELKHABBARY Academy"</span>
+    focus = [<span class="tok-str">"Python OOP"</span>, <span class="tok-str">"AI"</span>, <span class="tok-str">"OpenCV"</span>]
+    motto = <span class="tok-str">"Learning Today, Building Tomorrow."</span></code></pre>
+          </div>
+
+          <div class="floating-chip floating-chip--top" aria-hidden="true">
+            <span class="floating-chip__label">Current Focus</span>
+            <span class="floating-chip__value">Python OOP &amp; AI</span>
+          </div>
+          <div class="floating-chip floating-chip--bottom" aria-hidden="true">
+            <span class="floating-chip__label">Projects Built</span>
+            <span class="floating-chip__value">Software &amp; Arduino</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT ME SECTION
+    ========================================================= -->
+    <section class="about section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / About Me</span>
+          <h2 class="section-title" id="about-heading">Building a Strong Foundation in Code &amp; Hardware</h2>
+          <p class="section-subtitle">
+            I&apos;m a passionate programmer and technology enthusiast who enjoys exploring programming, artificial intelligence, and software development. I love turning creative ideas into real projects while continuously improving my technical skills.
+          </p>
+        </div>
+
+        <div class="about__grid">
+          <!-- Profile Graphic Column -->
+          <div class="about__media reveal">
+            <div class="profile-frame">
+              <div class="profile-frame__media">
+                <svg class="profile-frame__img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Creative developer graphic illustration wearing glasses">
+                  <defs>
+                    <radialGradient id="aboutBgGrad" cx="50%" cy="42%" r="62%">
+                      <stop offset="0%" stop-color="#18233c" />
+                      <stop offset="55%" stop-color="#0e1424" />
+                      <stop offset="100%" stop-color="#080b12" />
+                    </radialGradient>
+                    <linearGradient id="aboutSkinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f2c4a2" />
+                      <stop offset="65%" stop-color="#e2a882" />
+                      <stop offset="100%" stop-color="#c98863" />
+                    </linearGradient>
+                    <linearGradient id="aboutHairGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                      <stop offset="0%" stop-color="#2c3549" />
+                      <stop offset="55%" stop-color="#191f2c" />
+                      <stop offset="100%" stop-color="#0f131c" />
+                    </linearGradient>
+                    <linearGradient id="aboutJacketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#253047" />
+                      <stop offset="50%" stop-color="#171e2e" />
+                      <stop offset="100%" stop-color="#101522" />
+                    </linearGradient>
+                    <linearGradient id="aboutLensSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.3" />
+                      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.22" />
+                    </linearGradient>
+                  </defs>
+                  <rect width="400" height="400" fill="url(#aboutBgGrad)" />
+                  <circle cx="200" cy="185" r="145" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="6 8" />
+                  <g stroke="#06b6d4" stroke-width="1.5" stroke-opacity="0.4" fill="none" stroke-linecap="round">
+                    <path d="M22 140 H68 L88 160 H108" />
+                    <path d="M12 224 H56 L74 206 H94" />
+                    <path d="M30 278 H64 L82 260" stroke="#8b5cf6" />
+                    <path d="M378 134 H332 L312 154 H292" />
+                    <path d="M386 218 H344 L326 200 H304" stroke="#8b5cf6" />
+                    <path d="M368 272 H334 L318 256" stroke="#8b5cf6" />
+                    <circle cx="108" cy="160" r="3" fill="#06b6d4" />
+                    <circle cx="94" cy="206" r="2.5" fill="#3b82f6" />
+                    <circle cx="82" cy="260" r="3" fill="#8b5cf6" />
+                    <circle cx="292" cy="154" r="3" fill="#06b6d4" />
+                    <circle cx="304" cy="200" r="2.5" fill="#8b5cf6" />
+                    <circle cx="318" cy="256" r="3" fill="#3b82f6" />
+                  </g>
+                  <g font-family="JetBrains Mono, Consolas, monospace" font-weight="700" font-size="18" opacity="0.65">
+                    <text x="42" y="114" fill="#06b6d4">&lt;/&gt;</text>
+                    <text x="328" y="108" fill="#8b5cf6">{ }</text>
+                    <text x="44" y="308" fill="#3b82f6">//</text>
+                    <text x="332" y="302" fill="#06b6d4">AI</text>
+                  </g>
+                  <g fill="#67e8f9" opacity="0.75">
+                    <path d="M98 84 L101 91 L108 94 L101 97 L98 104 L95 97 L88 94 L95 91 Z" />
+                    <path d="M308 76 L310 81 L315 83 L310 85 L308 90 L306 85 L301 83 L306 81 Z" fill="#c4b5fd" />
+                  </g>
+                  <path d="M76 400 C80 326 116 286 164 276 L236 276 C284 286 320 326 324 400 Z" fill="url(#aboutJacketGrad)" />
+                  <path d="M80 398 C84 330 118 290 162 278" fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-opacity="0.7" stroke-linecap="round" />
+                  <path d="M320 398 C316 330 282 290 238 278" fill="none" stroke="#8b5cf6" stroke-width="2.5" stroke-opacity="0.7" stroke-linecap="round" />
+                  <path d="M162 276 Q200 314 238 276 L232 340 Q200 356 168 340 Z" fill="#0c101a" />
+                  <path d="M164 276 L142 292 L162 356 L176 344 Z" fill="#1e273b" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.2" />
+                  <path d="M236 276 L258 292 L238 356 L224 344 Z" fill="#1e273b" stroke="#8b5cf6" stroke-opacity="0.35" stroke-width="1.2" />
+                  <path d="M174 230 L174 282 Q200 302 226 282 L226 230 Z" fill="#d99b76" />
+                  <ellipse cx="144" cy="184" rx="10" ry="17" fill="#d99b76" />
+                  <ellipse cx="256" cy="184" rx="10" ry="17" fill="#d99b76" />
+                  <path d="M146 160 C146 112 254 112 254 160 C254 208 232 248 200 252 C168 248 146 208 146 160 Z" fill="url(#aboutSkinGrad)" />
+                  <path d="M142 164 C138 122 156 84 202 82 C244 80 264 114 258 164 C254 142 246 124 232 118 C210 112 184 116 166 126 C152 134 147 148 142 164 Z" fill="url(#aboutHairGrad)" />
+                  <path d="M161 157 Q175 151 189 156" fill="none" stroke="#1e2433" stroke-width="4" stroke-linecap="round" />
+                  <path d="M211 156 Q225 151 239 157" fill="none" stroke="#1e2433" stroke-width="4" stroke-linecap="round" />
+                  <ellipse cx="176" cy="175" rx="10" ry="7" fill="#ffffff" />
+                  <circle cx="177" cy="175" r="4.6" fill="#1e293b" />
+                  <circle cx="178.5" cy="173.5" r="1.6" fill="#ffffff" />
+                  <ellipse cx="224" cy="175" rx="10" ry="7" fill="#ffffff" />
+                  <circle cx="223" cy="175" r="4.6" fill="#1e293b" />
+                  <circle cx="224.5" cy="173.5" r="1.6" fill="#ffffff" />
+                  <path d="M200 174 L196 198 Q200 203 206 199" fill="none" stroke="#b97855" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M184 218 Q200 227 216 218" fill="none" stroke="#9f5b3f" stroke-width="2.6" stroke-linecap="round" />
+                  <line x1="145" y1="172" x2="155" y2="174" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+                  <line x1="245" y1="174" x2="255" y2="172" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+                  <rect x="155" y="160" width="38" height="29" rx="9" fill="url(#aboutLensSheen)" stroke="#1e293b" stroke-width="3.2" />
+                  <rect x="156.5" y="161.5" width="35" height="26" rx="7.5" fill="none" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.55" />
+                  <path d="M161 166 L171 182" stroke="#ffffff" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" />
+                  <rect x="207" y="160" width="38" height="29" rx="9" fill="url(#aboutLensSheen)" stroke="#1e293b" stroke-width="3.2" />
+                  <rect x="208.5" y="161.5" width="35" height="26" rx="7.5" fill="none" stroke="#a78bfa" stroke-width="1" stroke-opacity="0.55" />
+                  <path d="M213 166 L223 182" stroke="#ffffff" stroke-width="2" stroke-opacity="0.28" stroke-linecap="round" />
+                  <path d="M193 171 Q200 166 207 171" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linecap="round" />
+                </svg>
+                <span class="profile-frame__badge">Creative Developer &bull; Python &amp; AI</span>
+              </div>
+
+              <div class="profile-facts">
+                <div class="profile-fact">
+                  <span class="profile-fact__label">Location</span>
+                  <span class="profile-fact__value">Egypt</span>
+                </div>
+                <div class="profile-fact">
+                  <span class="profile-fact__label">Training</span>
+                  <span class="profile-fact__value">ELKHABBARY Academy</span>
+                </div>
+                <div class="profile-fact">
+                  <span class="profile-fact__label">Learning Focus</span>
+                  <span class="profile-fact__value">Python OOP &amp; AI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative & Strengths Column -->
+          <div class="about__content reveal">
+            <div class="about__story card">
+              <h3 class="about__subheading">Who I Am</h3>
+              <p>
+                Mohamed Ahmed Elazab is an aspiring programmer from Egypt with a strong interest in software development, Python programming, artificial intelligence, computer vision, and technology.
+              </p>
+              <p>
+                He is currently developing his programming skills through practical learning and hands-on training at <strong>ELKHABBARY Academy</strong>. His learning journey covers Python, C++, HTML, CSS, JavaScript, Scratch, Arduino, OpenCV, MediaPipe, and Artificial Intelligence.
+              </p>
+              <p>
+                Having explored Python Object-Oriented Programming (OOP), he continues strengthening his technical foundation through practical projects—solving problems, experimenting with new tools, and building creative software and hardware systems independently.
+              </p>
+            </div>
+
+            <div class="strengths">
+              <h3 class="strengths__heading">Personal Strengths</h3>
+              <ul class="strengths__grid">
+                <li class="strength-card">
+                  <span class="strength-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </span>
+                  <span>Fast Learning</span>
+                </li>
+                <li class="strength-card">
+                  <span class="strength-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 18h6"></path>
+                      <path d="M10 22h4"></path>
+                      <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2z"></path>
+                    </svg>
+                  </span>
+                  <span>Problem Solving</span>
+                </li>
+                <li class="strength-card">
+                  <span class="strength-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l1.9 3.9L18 8.8l-3 2.9.7 4.1L12 13.8l-3.7 2 .7-4.1-3-2.9 4.1-1.9L12 3z"></path>
+                    </svg>
+                  </span>
+                  <span>Creativity &amp; Innovation</span>
+                </li>
+                <li class="strength-card">
+                  <span class="strength-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </span>
+                  <span>Patience &amp; Focus</span>
+                </li>
+                <li class="strength-card strength-card--wide">
+                  <span class="strength-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                  </span>
+                  <span>Independent Project Development</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SKILLS & TECHNICAL EXPERTISE SECTION
+    ========================================================= -->
+    <section class="skills section" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Skills &amp; Technical Expertise</span>
+          <h2 class="section-title" id="skills-heading">Technologies &amp; Honest Skill Levels</h2>
+          <p class="section-subtitle">
+            Every skill below reflects my current real proficiency level. Progress bars serve purely as visual representations of my stated Beginner, Intermediate, and Advanced stages.
+          </p>
+        </div>
+
+        <!-- Interactive Category Filter -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-skill-filter="all">All Categories</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="languages">Programming Languages</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="vision-ai">AI &amp; Computer Vision</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="games-hardware">Games &amp; Hardware</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-skill-filter="tools">Development Tools</button>
+        </div>
+
+        <div class="skills-categories">
+          <!-- Programming Languages -->
+          <div class="skill-group reveal" data-skill-category="languages">
+            <h3 class="skill-group__title">
+              <span class="skill-group__badge" aria-hidden="true">&lt;/&gt;</span>
+              Programming Languages
+            </h3>
+            <div class="skills-grid">
+              <article class="skill-card">
+                <div class="skill-card__top">
+                  <div class="skill-card__icon skill-card__icon--blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 3c-3 0-4 1.3-4 3v2h4v1H6c-2 0-3 1.4-3 3.5S4 16 6 16h2v-2c0-1.7 1.3-3 3-3h4c1.4 0 2.5-1.1 2.5-2.5V6c0-1.7-1.2-3-5.5-3z"></path>
+                      <path d="M12 21c3 0 4-1.3 4-3v-2h-4v-1h6c2 0 3-1.4 3-3.5S20 8 18 8h-2v2c0 1.7-1.3 3-3 3H9c-1.4 0-2.5 1.1-2.5 2.5V18c0 1.7 1.2 3 5.5 3z"></path>
+                    </svg>
+                  </div>
+                  <span class="level-badge level-badge--beginner">Beginner</span>
+                </div>
+                <h4 class="skill-card__name">Python</h4>
+                <p class="skill-card__note">Currently Learning OOP</p>
+                <div class="skill-meter" role="progressbar" aria-label="Python proficiency: Beginner (Currently Learning OOP)" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-meter__fill" data-level="40"></span>
+                </div>
+              </article>
+
+              <article class="skill-card">
+                <div class="skill-card__top">
+                  <div class="skill-card__icon skill-card__icon--cyan" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                      <path d="M10 12h4M12 10v4M16 12h3"></path>
+                    </svg>
+                  </div>
+                  <span class="level-badge level-badge--beginner">Beginner</span>
+                </div>
+                <h4 class="skill-card__name">C++</h4>
+                <p class="skill-card__note">Foundations &amp; Embedded Logic</p>
+                <div class="skill-meter" role="progressbar" aria-label="C++ proficiency: Beginner" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-meter__fill" data-level="35"></span>
+                </div>
+              </article>
+
+              <article class="skill-card">
+                <div class="skill-card__top">
+                  <div class="skill-card__icon skill-card__icon--amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                      <path d="M10 15c0 1.2-.8 2-2 2M15 11.5c-.8-.6-2-.5-2 .6 0 1.4 2.5 1 2.5 2.5 0 1-.9 1.4-2 1.4-.8 0-1.4-.3-1.8-.8"></path>
+                    </svg>
+                  </div>
+                  <span class="level-badge level-badge--beginner">Beginner</span>
+                </div>
+                <h4 class="skill-card__name">JavaScript</h4>
+                <p class="skill-card__note">DOM &amp; Interactive Games</p>
+                <div class="skill-meter" role="progressbar" aria-label="JavaScript proficiency: Beginner" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-meter__fill" data-level="35"></span>
+                </div>
+              </article>
+
+              <article class="skill-card">
+                <div class="skill-card__top">
+                  <div class="skill-card__icon skill-card__icon--purple" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M4 3l1.5 16.5L12 21l6.5-1.5L20 3H4z"></path>
+                      <path d="M8 8h8l-.5 4H9l.3 3.5L12 16l2.7-.5.3-2"></path>
+                    </svg>
+                  </div>
+                  <span class="level-badge level-badge--beginner">Beginner</span>
+                </div>
+                <h4 class="skill-card__name">HTML5</h4>
+                <p class="skill-card__note">Semantic Web Structure</p>
+                <div class="skill-meter" role="progressbar" aria-label="HTML5 proficiency: Beginner" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-meter__fill" data-level="40"></span>
+                </div>
+              </article>
+
+              <article class="skill-card">
+                <div class="skill-card__top">
+                  <div class="skill-card__icon skill-card__icon--blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+                      <path d="M8 10h8M9 14h6"></path>
+                    </svg>
+                  </div>
+                  <span class="level-badge level-badge--beginner">Beginner</span>
+                </div>
+                <h4 class="skill-card__name">CSS3</h4>
+                <p class="skill-card__note">Responsive Layouts &amp; Styling</p>
+                <div class="skill-meter" role="progressbar" aria-label="CSS3 proficiency: Beginner" aria-valuenow="38" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-meter__fill" data-level="38"></span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Game Development & Hardware -->
+          <div class="skill-group reveal" data-skill-category="games-hardware">
+            <h3 class="skill-group__title">
+              <span class="skill-group__badge" aria-hidden="true">&#9881;</span>
+              Game Development &amp; Hardware / Electronics
+            </h3>
+            <div class="skills-grid">
+              <article class="skill-card">
+                <div class="skill-card__top">
+                  <div class="skill-card__icon skill-card__icon--amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                      <path d="M7 12h4M9 10v4"></path>
+                      <circle cx="15.5" cy="11" r="1"></circle>
+                      <circle cx="17.5" cy="13" r="1"></circle>
+                    </svg>
+                  </div>
+                  <span class="level-badge level-badge--advanced">Advanced</span>
+                </div>
+                <h4 class="skill-card__name">Scratch</h4>
+                <p class="skill-card__note">Game Development &amp; Logic</p>
+                <div class="skill-meter" role="progressbar" aria-label="Scratch proficiency: Advanced" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-meter__fill" data-level="88"></span>
+                </div>
+              </article>
+
+              <article class="skill-card">
+                <div class="skill-card__top">
+                  <div class="skill-card__icon skill-card__icon--emerald" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                      <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+                    </svg>
+                  </div>
+                  <span class="level-badge level-badge--intermediate">Intermediate</span>
+                </div>
+                <h4 class="skill-card__name">Arduino</h4>
+                <p class="skill-card__note">Hardware, Sensors &amp; Robotics</p>
+                <div class="skill-meter" role="progressbar" aria-label="Arduino proficiency: Intermediate" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-meter__fill" data-level="65"></span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Computer Vision & Artificial Intelligence -->
+          <div class="skill-group reveal" data-skill-category="vision-ai">
+            <h3 class="skill-group__title">
+              <span class="skill-group__badge" aria-hidden="true">AI</span>
+              Computer Vision &amp; Artificial Intelligence
+            </h3>
+            <div class="skills-grid">
+              <article class="skill-card">
+                <div class="skill-card__top">
+                  <div class="skill-card__icon skill-card__icon--cyan" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </div>
+                  <span class="level-badge level-badge--beginner">Beginner</span>
+                </div>
+                <h4 class="skill-card__name">OpenCV</h4>
+                <p class="skill-card__note">Image Processing &amp; Detection</p>
+                <div class="skill-meter" role="progressbar" aria-label="OpenCV proficiency: Beginner" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-meter__fill" data-level="35"></span>
+                </div>
+              </article>
+
+              <article class="skill-card">
+                <div class="skill-card__top">
+                  <div class="skill-card__icon skill-card__icon--purple" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M18 11V6a2 2 0 0 0-4 0v4"></path>
+                      <path d="M14 10V4a2 2 0 0 0-4 0v6"></path>
+                      <path d="M10 10.5V6a2 2 0 0 0-4 0v8"></path>
+                      <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-5.9-2.4L3.3 16.5a2 2 0 0 1 2.8-2.8L8 15"></path>
+                    </svg>
+                  </div>
+                  <span class="level-badge level-badge--beginner">Beginner</span>
+                </div>
+                <h4 class="skill-card__name">MediaPipe</h4>
+                <p class="skill-card__note">Hand Landmark Tracking</p>
+                <div class="skill-meter" role="progressbar" aria-label="MediaPipe proficiency: Beginner" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-meter__fill" data-level="35"></span>
+                </div>
+              </article>
+
+              <article class="skill-card">
+                <div class="skill-card__top">
+                  <div class="skill-card__icon skill-card__icon--blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3v1a3 3 0 0 0 1 2.2A4 4 0 0 0 9 20h6a4 4 0 0 0 3-6.8A3 3 0 0 0 19 11v-1a3 3 0 0 0-3-3V6a4 4 0 0 0-4-4z"></path>
+                      <path d="M12 6v14M9 10h6M9 14h6"></path>
+                    </svg>
+                  </div>
+                  <span class="level-badge level-badge--beginner">Beginner</span>
+                </div>
+                <h4 class="skill-card__name">Artificial Intelligence</h4>
+                <p class="skill-card__note">Foundational Concepts &amp; Models</p>
+                <div class="skill-meter" role="progressbar" aria-label="Artificial Intelligence proficiency: Beginner" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skill-meter__fill" data-level="32"></span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Development Tools -->
+          <div class="skill-group reveal" data-skill-category="tools">
+            <h3 class="skill-group__title">
+              <span class="skill-group__badge" aria-hidden="true">&#128295;</span>
+              Development Tools
+            </h3>
+            <div class="tools-grid">
+              <article class="tool-card">
+                <div class="tool-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="tool-card__name">Visual Studio Code</h4>
+                  <p class="tool-card__desc">Primary code editor for Python, C++, and Web projects.</p>
+                </div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                    <circle cx="9" cy="12" r="2"></circle>
+                    <circle cx="15" cy="12" r="2"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="tool-card__name">Arduino IDE</h4>
+                  <p class="tool-card__desc">Writing, compiling, and uploading sketches to Arduino boards.</p>
+                </div>
+              </article>
+
+              <article class="tool-card">
+                <div class="tool-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L3 7l9 5 9-5-9-5z"></path>
+                    <path d="M3 17l9 5 9-5"></path>
+                    <path d="M3 12l9 5 9-5"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="tool-card__name">Scratch</h4>
+                  <p class="tool-card__desc">Visual programming environment for interactive game creation.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PROJECTS PORTFOLIO SECTION
+    ========================================================= -->
+    <section class="projects section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 / Projects Portfolio</span>
+          <h2 class="section-title" id="projects-heading">Featured Projects &amp; Practical Builds</h2>
+          <p class="section-subtitle">
+            Real projects built while learning software development, computer vision, game logic, and Arduino hardware—clearly distinguishing completed builds from ongoing explorations.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by status">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-project-filter="all">All Projects (8)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-project-filter="completed">Completed</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-project-filter="in-development">Under Development</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Python Hand Tracking -->
+          <article class="project-card project-card--launchable reveal" data-project-status="completed" data-project-url="projects/hand-tracking.html">
+            <div class="project-card__media project-visual project-visual--hand" aria-hidden="true">
+              <span class="project-status project-status--completed">Completed</span>
+              <svg class="project-visual__svg" viewBox="0 0 240 130" fill="none">
+                <rect x="16" y="16" width="208" height="98" rx="10" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4 4" />
+                <!-- Hand skeleton landmarks -->
+                <path d="M90 98V56M106 96V40M122 96V34M138 98V46M76 82l14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <circle cx="90" cy="56" r="3.5" fill="currentColor" />
+                <circle cx="106" cy="40" r="3.5" fill="currentColor" />
+                <circle cx="122" cy="34" r="3.5" fill="currentColor" />
+                <circle cx="138" cy="46" r="3.5" fill="currentColor" />
+                <circle cx="76" cy="82" r="3.5" fill="currentColor" />
+                <circle cx="114" cy="96" r="5" stroke="currentColor" stroke-width="2" />
+                <text x="160" y="38" fill="currentColor" font-size="9" font-family="JetBrains Mono, monospace" opacity="0.8">21_LANDMARKS</text>
+                <text x="160" y="52" fill="currentColor" font-size="9" font-family="JetBrains Mono, monospace" opacity="0.6">TRACKING: ON</text>
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__header">
+                <h3 class="project-card__title">Python Hand Tracking</h3>
+              </div>
+              <p class="project-card__desc">
+                A computer vision project that detects and tracks hand movements using Python, OpenCV, and MediaPipe. It explores hand landmark detection and real-time visual processing.
+              </p>
+              <div class="project-card__tags" aria-label="Technologies used">
+                <span class="tag">Python</span>
+                <span class="tag">OpenCV</span>
+                <span class="tag">MediaPipe</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="projects/hand-tracking.html" class="btn btn--sm btn--primary project-launch-link">
+                  <span>Open Demo</span>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </a>
+                <a
+                  href="#projects"
+                  class="btn btn--sm btn--ghost placeholder-link"
+                  data-placeholder-name="GitHub Repository (Python Hand Tracking)"
+                  aria-label="GitHub repository placeholder for Python Hand Tracking"
+                >
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub (Placeholder)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Python Face Detection -->
+          <article class="project-card project-card--launchable reveal" data-project-status="completed" data-project-url="projects/face-detection.html">
+            <div class="project-card__media project-visual project-visual--face" aria-hidden="true">
+              <span class="project-status project-status--completed">Completed</span>
+              <svg class="project-visual__svg" viewBox="0 0 240 130" fill="none">
+                <path d="M74 34H60v14M166 34h14v14M74 98H60V84M166 98h14V84" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="120" cy="64" r="26" stroke="currentColor" stroke-width="2" stroke-opacity="0.7" />
+                <circle cx="110" cy="58" r="2.5" fill="currentColor" />
+                <circle cx="130" cy="58" r="2.5" fill="currentColor" />
+                <path d="M112 73c2.5 3 13.5 3 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <line x1="66" y1="64" x2="174" y2="64" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3" />
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__header">
+                <h3 class="project-card__title">Python Face Detection</h3>
+              </div>
+              <p class="project-card__desc">
+                A computer vision project that explores face detection using Python and OpenCV, demonstrating the practical application of image processing.
+              </p>
+              <div class="project-card__tags" aria-label="Technologies used">
+                <span class="tag">Python</span>
+                <span class="tag">OpenCV</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="projects/face-detection.html" class="btn btn--sm btn--primary project-launch-link">
+                  <span>Open Demo</span>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </a>
+                <a
+                  href="#projects"
+                  class="btn btn--sm btn--ghost placeholder-link"
+                  data-placeholder-name="GitHub Repository (Python Face Detection)"
+                  aria-label="GitHub repository placeholder for Python Face Detection"
+                >
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub (Placeholder)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Python Calculator & Games -->
+          <article class="project-card project-card--launchable reveal" data-project-status="completed" data-project-url="projects/python-calculator-games.html">
+            <div class="project-card__media project-visual project-visual--python" aria-hidden="true">
+              <span class="project-status project-status--completed">Completed</span>
+              <svg class="project-visual__svg" viewBox="0 0 240 130" fill="none">
+                <rect x="44" y="20" width="68" height="90" rx="8" stroke="currentColor" stroke-width="2" />
+                <rect x="52" y="29" width="52" height="18" rx="3" fill="currentColor" fill-opacity="0.18" />
+                <circle cx="60" cy="60" r="4" fill="currentColor" />
+                <circle cx="78" cy="60" r="4" fill="currentColor" />
+                <circle cx="96" cy="60" r="4" fill="currentColor" />
+                <circle cx="60" cy="76" r="4" fill="currentColor" />
+                <circle cx="78" cy="76" r="4" fill="currentColor" />
+                <circle cx="96" cy="76" r="4" fill="currentColor" />
+                <rect x="128" y="30" width="68" height="70" rx="8" stroke="currentColor" stroke-width="2" stroke-opacity="0.7" />
+                <text x="138" y="54" fill="currentColor" font-size="9" font-family="JetBrains Mono, monospace">&gt;&gt;&gt; play()</text>
+                <text x="138" y="70" fill="currentColor" font-size="9" font-family="JetBrains Mono, monospace" opacity="0.7">score += 1</text>
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__header">
+                <h3 class="project-card__title">Python Calculator &amp; Games</h3>
+              </div>
+              <p class="project-card__desc">
+                A collection of Python projects developed to strengthen programming fundamentals, logical thinking, and problem-solving skills, including a calculator and interactive games.
+              </p>
+              <div class="project-card__tags" aria-label="Technologies used">
+                <span class="tag">Python</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="projects/python-calculator-games.html" class="btn btn--sm btn--primary project-launch-link">
+                  <span>Play &amp; Calculate</span>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </a>
+                <a
+                  href="#projects"
+                  class="btn btn--sm btn--ghost placeholder-link"
+                  data-placeholder-name="GitHub Repository (Python Calculator & Games)"
+                  aria-label="GitHub repository placeholder for Python Calculator and Games"
+                >
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub (Placeholder)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: JavaScript Games -->
+          <article class="project-card project-card--launchable reveal" data-project-status="in-development" data-project-url="projects/js-games.html">
+            <div class="project-card__media project-visual project-visual--js" aria-hidden="true">
+              <span class="project-status project-status--dev">Under Development</span>
+              <svg class="project-visual__svg" viewBox="0 0 240 130" fill="none">
+                <rect x="34" y="20" width="172" height="90" rx="10" stroke="currentColor" stroke-width="2" />
+                <line x1="34" y1="38" x2="206" y2="38" stroke="currentColor" stroke-opacity="0.35" />
+                <rect x="58" y="56" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2" />
+                <polygon points="120,54 134,80 106,80" stroke="currentColor" stroke-width="2" />
+                <circle cx="168" cy="68" r="12" stroke="currentColor" stroke-width="2" />
+                <text x="46" y="32" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">JS_GAME_LOOP()</text>
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__header">
+                <h3 class="project-card__title">JavaScript Games</h3>
+              </div>
+              <p class="project-card__desc">
+                Interactive browser-based games created using HTML, CSS, and JavaScript—including Snake, Tic-Tac-Toe, and Memory Match—exploring game logic and user interaction.
+              </p>
+              <div class="project-card__tags" aria-label="Technologies used">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="projects/js-games.html" class="btn btn--sm btn--primary project-launch-link">
+                  <span>Play Games</span>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </a>
+                <a
+                  href="#projects"
+                  class="btn btn--sm btn--ghost placeholder-link"
+                  data-placeholder-name="GitHub Repository (JavaScript Games)"
+                  aria-label="GitHub repository placeholder for JavaScript Games"
+                >
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub (Placeholder)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: Ping Pong Game -->
+          <article class="project-card project-card--launchable reveal" data-project-status="completed" data-project-url="projects/ping-pong.html">
+            <div class="project-card__media project-visual project-visual--hand" aria-hidden="true">
+              <span class="project-status project-status--completed">Playable</span>
+              <svg class="project-visual__svg" viewBox="0 0 240 130" fill="none">
+                <rect x="24" y="18" width="192" height="94" rx="10" stroke="currentColor" stroke-width="2" />
+                <line x1="120" y1="22" x2="120" y2="108" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="5 5" stroke-width="2" />
+                <rect x="36" y="42" width="8" height="40" rx="4" fill="currentColor" />
+                <rect x="196" y="50" width="8" height="40" rx="4" fill="#8b5cf6" />
+                <circle cx="144" cy="60" r="6" fill="#f1f5f9" />
+                <text x="36" y="34" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">PING_PONG.JS</text>
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__header">
+                <h3 class="project-card__title">Cyber Ping Pong Game</h3>
+              </div>
+              <p class="project-card__desc">
+                Fast-paced HTML5 Canvas Ping Pong game built with JavaScript—featuring smooth paddle physics, mouse/touch &amp; keyboard controls, and adjustable AI difficulty.
+              </p>
+              <div class="project-card__tags" aria-label="Technologies used">
+                <span class="tag">HTML5 Canvas</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="projects/ping-pong.html" class="btn btn--sm btn--primary project-launch-link">
+                  <span>Play Ping Pong</span>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </a>
+                <a
+                  href="#projects"
+                  class="btn btn--sm btn--ghost placeholder-link"
+                  data-placeholder-name="GitHub Repository (Ping Pong Game)"
+                  aria-label="GitHub repository placeholder for Ping Pong Game"
+                >
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub (Placeholder)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6: Neon Brick Breaker -->
+          <article class="project-card project-card--launchable reveal" data-project-status="completed" data-project-url="projects/brick-breaker.html">
+            <div class="project-card__media project-visual project-visual--face" aria-hidden="true">
+              <span class="project-status project-status--completed">Playable</span>
+              <svg class="project-visual__svg" viewBox="0 0 240 130" fill="none">
+                <rect x="34" y="24" width="38" height="12" rx="3" fill="#8b5cf6" />
+                <rect x="78" y="24" width="38" height="12" rx="3" fill="#3b82f6" />
+                <rect x="122" y="24" width="38" height="12" rx="3" fill="#06b6d4" />
+                <rect x="166" y="24" width="38" height="12" rx="3" fill="#10b981" />
+                <rect x="56" y="42" width="38" height="12" rx="3" fill="#06b6d4" />
+                <rect x="144" y="42" width="38" height="12" rx="3" fill="#f59e0b" />
+                <circle cx="122" cy="76" r="6" fill="#f1f5f9" />
+                <rect x="86" y="100" width="68" height="9" rx="4.5" fill="#06b6d4" />
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__header">
+                <h3 class="project-card__title">Neon Brick Breaker</h3>
+              </div>
+              <p class="project-card__desc">
+                Arcade brick-breaking game built with HTML5 Canvas and JavaScript—featuring multi-level brick grids, angle-based paddle physics, and score tracking.
+              </p>
+              <div class="project-card__tags" aria-label="Technologies used">
+                <span class="tag">HTML5 Canvas</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="projects/brick-breaker.html" class="btn btn--sm btn--primary project-launch-link">
+                  <span>Play Brick Breaker</span>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </a>
+                <a
+                  href="#projects"
+                  class="btn btn--sm btn--ghost placeholder-link"
+                  data-placeholder-name="GitHub Repository (Neon Brick Breaker)"
+                  aria-label="GitHub repository placeholder for Neon Brick Breaker"
+                >
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub (Placeholder)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 7: Space Meteor Defender -->
+          <article class="project-card project-card--launchable reveal" data-project-status="completed" data-project-url="projects/space-shooter.html">
+            <div class="project-card__media project-visual project-visual--python" aria-hidden="true">
+              <span class="project-status project-status--completed">Playable</span>
+              <svg class="project-visual__svg" viewBox="0 0 240 130" fill="none">
+                <circle cx="72" cy="36" r="12" stroke="#a78bfa" stroke-width="2" fill="#8b5cf6" fill-opacity="0.25" />
+                <circle cx="158" cy="42" r="15" stroke="#a78bfa" stroke-width="2" fill="#8b5cf6" fill-opacity="0.25" />
+                <line x1="120" y1="54" x2="120" y2="70" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" />
+                <polygon points="120,76 136,106 120,100 104,106" fill="#3b82f6" stroke="#67e8f9" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__header">
+                <h3 class="project-card__title">Space Meteor Defender</h3>
+              </div>
+              <p class="project-card__desc">
+                Interactive space shooter game built in JavaScript—pilot a cyber starfighter, blast incoming meteors with auto-lasers, and protect your shield.
+              </p>
+              <div class="project-card__tags" aria-label="Technologies used">
+                <span class="tag">HTML5 Canvas</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">JavaScript</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="projects/space-shooter.html" class="btn btn--sm btn--primary project-launch-link">
+                  <span>Play Space Defender</span>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </a>
+                <a
+                  href="#projects"
+                  class="btn btn--sm btn--ghost placeholder-link"
+                  data-placeholder-name="GitHub Repository (Space Meteor Defender)"
+                  aria-label="GitHub repository placeholder for Space Meteor Defender"
+                >
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub (Placeholder)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 8: Arduino Projects -->
+          <article class="project-card project-card--launchable reveal" data-project-status="completed" data-project-url="projects/arduino-smart-car.html">
+            <div class="project-card__media project-visual project-visual--arduino" aria-hidden="true">
+              <span class="project-status project-status--completed">Completed</span>
+              <svg class="project-visual__svg" viewBox="0 0 240 130" fill="none">
+                <!-- Smart Car + Ultrasonic waves -->
+                <rect x="64" y="48" width="84" height="44" rx="8" stroke="currentColor" stroke-width="2" />
+                <circle cx="84" cy="94" r="9" stroke="currentColor" stroke-width="2" />
+                <circle cx="128" cy="94" r="9" stroke="currentColor" stroke-width="2" />
+                <rect x="148" y="60" width="12" height="20" rx="2" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.5" />
+                <path d="M168 62c6 4 6 12 0 16M178 56c9 8 9 20 0 28M188 50c12 12 12 28 0 40" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <text x="76" y="74" fill="currentColor" font-size="8" font-family="JetBrains Mono, monospace">SMART_CAR</text>
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__header">
+                <h3 class="project-card__title">Arduino Projects</h3>
+              </div>
+              <p class="project-card__desc">
+                Hands-on electronics and Arduino projects exploring hardware programming, sensors, and interactive systems, including a smart car that detects and avoids obstacles.
+              </p>
+              <div class="project-card__tags" aria-label="Technologies used">
+                <span class="tag">Arduino</span>
+                <span class="tag">Electronics</span>
+                <span class="tag">Sensors</span>
+                <span class="tag">C++</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="projects/arduino-smart-car.html" class="btn btn--sm btn--primary project-launch-link">
+                  <span>Open Simulator</span>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </a>
+                <a
+                  href="#projects"
+                  class="btn btn--sm btn--ghost placeholder-link"
+                  data-placeholder-name="GitHub Repository (Arduino Projects)"
+                  aria-label="GitHub repository placeholder for Arduino Projects"
+                >
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub (Placeholder)</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LEARNING JOURNEY & TRAINING SECTION
+    ========================================================= -->
+    <section class="journey section" id="journey" aria-labelledby="journey-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / Learning Journey &amp; Training</span>
+          <h2 class="section-title" id="journey-heading">Continuous Learning &amp; Practical Growth</h2>
+          <p class="section-subtitle">
+            My path is built on structured training at <strong>ELKHABBARY Academy</strong>, independent experimentation, and steady progression across software and hardware fields.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <span class="timeline__stage">Academy Training</span>
+              <h3 class="timeline__title">ELKHABBARY Academy</h3>
+              <p class="timeline__desc">
+                Developing core programming skills through practical learning, guided exercises, and hands-on projects across software development and emerging technologies.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <span class="timeline__stage">Programming Foundations</span>
+              <h3 class="timeline__title">Python &amp; C++ Programming</h3>
+              <p class="timeline__desc">
+                Building problem-solving habits with Python and C++—practicing variables, loops, functions, and structured logic through calculators and interactive mini-games.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <span class="timeline__stage">Logic &amp; Hardware</span>
+              <h3 class="timeline__title">Scratch Game Logic &amp; Arduino Electronics</h3>
+              <p class="timeline__desc">
+                Applying creative game design in Scratch alongside real-world electronics with Arduino, sensors, and an obstacle-avoiding smart car project.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <span class="timeline__stage">Computer Vision</span>
+              <h3 class="timeline__title">OpenCV &amp; MediaPipe Exploration</h3>
+              <p class="timeline__desc">
+                Stepping into visual computing by building real-time hand tracking and face detection scripts using Python, OpenCV, and MediaPipe.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline__item reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <span class="timeline__stage">Web Foundations</span>
+              <h3 class="timeline__title">HTML5, CSS3 &amp; JavaScript</h3>
+              <p class="timeline__desc">
+                Learning front-end fundamentals to create clean interfaces and interactive browser-based JavaScript games.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline__item timeline__item--current reveal">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <span class="timeline__stage timeline__stage--active">Current Learning Focus</span>
+              <h3 class="timeline__title">Python Object-Oriented Programming (OOP) &amp; Artificial Intelligence</h3>
+              <p class="timeline__desc">
+                Deepening software architecture skills with Python OOP while studying Artificial Intelligence principles to prepare for more advanced intelligent applications.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CERTIFICATES SECTION
+    ========================================================= -->
+    <section class="certificates section" id="certificates" aria-labelledby="certificates-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 / Certificates</span>
+          <h2 class="section-title" id="certificates-heading">Programming Certificates Gallery</h2>
+          <p class="section-subtitle">
+            Mohamed has obtained programming-related certificates during his learning journey. Certificate names, images, and verification details will be placed into the slots below once added.
+          </p>
+        </div>
+
+        <!--
+          DEVELOPER NOTE: To add a real certificate, replace the .cert-card__preview
+          placeholder block inside any card with an <img> tag pointing to your
+          certificate file, and update the title and description text.
+        -->
+        <div class="certificates-grid">
+          <article class="cert-card reveal">
+            <div class="cert-card__preview" role="img" aria-label="Certificate Image Placeholder 1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                <path d="M7 9h10M7 13h6"></path>
+                <circle cx="17" cy="14" r="2.5"></circle>
+              </svg>
+              <span class="cert-card__placeholder-badge">Certificate Image Placeholder</span>
+              <span class="cert-card__slot">Slot 01 &bull; Ready for Upload</span>
+            </div>
+            <div class="cert-card__body">
+              <h3 class="cert-card__title">Programming Certificate &mdash; Placeholder 01</h3>
+              <p class="cert-card__meta">Issuing Organization &amp; Date: To be provided</p>
+              <p class="cert-card__desc">
+                Reserved slot for Mohamed&apos;s verified programming certificate image and official credential details.
+              </p>
+              <button
+                type="button"
+                class="btn btn--sm btn--ghost placeholder-link"
+                data-placeholder-name="Certificate 01 Details &amp; Image"
+              >
+                Certificate Slot Info
+              </button>
+            </div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-card__preview" role="img" aria-label="Certificate Image Placeholder 2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                <path d="M7 9h10M7 13h6"></path>
+                <circle cx="17" cy="14" r="2.5"></circle>
+              </svg>
+              <span class="cert-card__placeholder-badge">Certificate Image Placeholder</span>
+              <span class="cert-card__slot">Slot 02 &bull; Ready for Upload</span>
+            </div>
+            <div class="cert-card__body">
+              <h3 class="cert-card__title">Programming Certificate &mdash; Placeholder 02</h3>
+              <p class="cert-card__meta">Issuing Organization &amp; Date: To be provided</p>
+              <p class="cert-card__desc">
+                Reserved slot for Mohamed&apos;s verified programming certificate image and official credential details.
+              </p>
+              <button
+                type="button"
+                class="btn btn--sm btn--ghost placeholder-link"
+                data-placeholder-name="Certificate 02 Details &amp; Image"
+              >
+                Certificate Slot Info
+              </button>
+            </div>
+          </article>
+
+          <article class="cert-card reveal">
+            <div class="cert-card__preview" role="img" aria-label="Certificate Image Placeholder 3">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                <path d="M7 9h10M7 13h6"></path>
+                <circle cx="17" cy="14" r="2.5"></circle>
+              </svg>
+              <span class="cert-card__placeholder-badge">Certificate Image Placeholder</span>
+              <span class="cert-card__slot">Slot 03 &bull; Ready for Upload</span>
+            </div>
+            <div class="cert-card__body">
+              <h3 class="cert-card__title">Programming Certificate &mdash; Placeholder 03</h3>
+              <p class="cert-card__meta">Issuing Organization &amp; Date: To be provided</p>
+              <p class="cert-card__desc">
+                Reserved slot for Mohamed&apos;s verified programming certificate image and official credential details.
+              </p>
+              <button
+                type="button"
+                class="btn btn--sm btn--ghost placeholder-link"
+                data-placeholder-name="Certificate 03 Details &amp; Image"
+              >
+                Certificate Slot Info
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DEVELOPING CAPABILITIES & TECHNICAL INTERESTS SECTION
+    ========================================================= -->
+    <section class="interests section" id="interests" aria-labelledby="interests-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">06 / Technical Interests &amp; Developing Focus</span>
+          <h2 class="section-title" id="interests-heading">Areas I&apos;m Actively Exploring &amp; Developing</h2>
+          <p class="section-subtitle">
+            Hands-on domains where I am building practical experience through study, experimentation, and personal projects.
+          </p>
+        </div>
+
+        <div class="interests-grid">
+          <article class="interest-card reveal">
+            <div class="interest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="interest-card__title">Python Development</h3>
+            <p class="interest-card__desc">
+              Building Python applications, scripts, and interactive projects while strengthening Object-Oriented Programming (OOP) skills.
+            </p>
+          </article>
+
+          <article class="interest-card reveal">
+            <div class="interest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <h3 class="interest-card__title">Computer Vision</h3>
+            <p class="interest-card__desc">
+              Exploring image processing, face detection, and hand tracking using OpenCV and MediaPipe.
+            </p>
+          </article>
+
+          <article class="interest-card reveal">
+            <div class="interest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                <path d="M7 12h4M9 10v4"></path>
+                <circle cx="16.5" cy="12" r="1"></circle>
+              </svg>
+            </div>
+            <h3 class="interest-card__title">Game Development</h3>
+            <p class="interest-card__desc">
+              Creating interactive games using Python, Scratch, HTML, CSS, and JavaScript.
+            </p>
+          </article>
+
+          <article class="interest-card reveal">
+            <div class="interest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+              </svg>
+            </div>
+            <h3 class="interest-card__title">Arduino &amp; Electronics</h3>
+            <p class="interest-card__desc">
+              Building hardware projects and experimenting with sensors, actuators, and electronic systems.
+            </p>
+          </article>
+
+          <article class="interest-card reveal">
+            <div class="interest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3v1a3 3 0 0 0 1 2.2A4 4 0 0 0 9 20h6a4 4 0 0 0 3-6.8A3 3 0 0 0 19 11v-1a3 3 0 0 0-3-3V6a4 4 0 0 0-4-4z"></path>
+              </svg>
+            </div>
+            <h3 class="interest-card__title">Artificial Intelligence</h3>
+            <p class="interest-card__desc">
+              Learning AI concepts and exploring how intelligent software systems analyze data and solve practical problems.
+            </p>
+          </article>
+
+          <article class="interest-card interest-card--future reveal">
+            <div class="interest-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <span class="interest-card__badge">Future Interest</span>
+            <h3 class="interest-card__title">Cybersecurity</h3>
+            <p class="interest-card__desc">
+              Aspiring to explore cybersecurity principles alongside software development to build safer, resilient digital solutions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CAREER OBJECTIVE SECTION
+    ========================================================= -->
+    <section class="objective section" id="objective" aria-labelledby="objective-heading">
+      <div class="container">
+        <div class="objective-banner reveal">
+          <div class="objective-banner__glow" aria-hidden="true"></div>
+          <span class="section-eyebrow">07 / Career Objective</span>
+          <h2 class="objective-banner__heading" id="objective-heading">Looking Ahead</h2>
+          <blockquote class="objective-banner__quote">
+            &ldquo;My goal is to become a professional software developer with strong expertise across multiple technology fields. I aim to deepen my knowledge of Python, Artificial Intelligence, and Software Development while exploring Cybersecurity and building innovative projects that solve real-world problems.&rdquo;
+          </blockquote>
+          <p class="objective-banner__attribution">&mdash; Mohamed Ahmed Elazab</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONTACT SECTION
+    ========================================================= -->
+    <section class="contact section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">08 / Contact</span>
+          <h2 class="section-title" id="contact-heading">Get in Touch</h2>
+          <p class="section-subtitle">
+            Interested in connecting, sharing learning resources, or discussing programming and technology projects? Reach out below.
+          </p>
+        </div>
+
+        <div class="contact__grid">
+          <!-- Contact Options & Placeholders -->
+          <aside class="contact__info reveal" aria-label="Contact options and social placeholders">
+            <div class="contact-panel">
+              <h3 class="contact-panel__title">Connect &amp; Channels</h3>
+              <p class="contact-panel__note">
+                Social profile links below are currently placeholders and will be updated once official links are finalized.
+              </p>
+
+              <div class="contact-location">
+                <span class="contact-location__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <div>
+                  <span class="contact-location__label">Location</span>
+                  <span class="contact-location__value">Egypt</span>
+                </div>
+              </div>
+
+              <ul class="social-list">
+                <li>
+                  <a href="#contact" class="social-link placeholder-link" data-placeholder-name="WhatsApp Business Contact Link">
+                    <span class="social-link__name">WhatsApp Business</span>
+                    <span class="social-link__status">Placeholder Link</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" class="social-link placeholder-link" data-placeholder-name="YouTube Channel Link">
+                    <span class="social-link__name">YouTube</span>
+                    <span class="social-link__status">Placeholder Link</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" class="social-link placeholder-link" data-placeholder-name="GitHub Profile Link">
+                    <span class="social-link__name">GitHub</span>
+                    <span class="social-link__status">Placeholder Link</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" class="social-link placeholder-link" data-placeholder-name="LinkedIn Profile Link">
+                    <span class="social-link__name">LinkedIn</span>
+                    <span class="social-link__status">Placeholder Link</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" class="social-link placeholder-link" data-placeholder-name="Facebook Profile Link">
+                    <span class="social-link__name">Facebook</span>
+                    <span class="social-link__status">Placeholder Link</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </aside>
+
+          <!-- Front-End Validated Contact Form -->
+          <div class="contact__form-wrap reveal">
+            <form class="contact-form card" id="contact-form" novalidate>
+              <div class="form-notice" role="note">
+                <strong>Front-End Demo Form:</strong> This static portfolio validates your message locally in the browser and does not send emails without a connected backend service.
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="full-name">Full Name <span class="required" aria-hidden="true">*</span></label>
+                  <input
+                    class="form-control"
+                    type="text"
+                    id="full-name"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                    minlength="2"
+                  />
+                  <span class="form-error" id="full-name-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+                  <input
+                    class="form-control"
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="name@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="form-error" id="email-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subject">Subject <span class="required" aria-hidden="true">*</span></label>
+                <input
+                  class="form-control"
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  placeholder="What would you like to discuss?"
+                  required
+                  minlength="3"
+                />
+                <span class="form-error" id="subject-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">Message <span class="required" aria-hidden="true">*</span></label>
+                <textarea
+                  class="form-control form-control--textarea"
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Write your message here..."
+                  required
+                  minlength="10"
+                ></textarea>
+                <span class="form-error" id="message-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn--primary">
+                  <span>Send Message</span>
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="brand" aria-label="Back to Mohamed Ahmed Elazab Home">
+          <span class="brand__mark" aria-hidden="true">ME</span>
+          <span class="brand__text">
+            <span class="brand__name">Mohamed Ahmed Elazab</span>
+            <span class="brand__role">&ldquo;Learning Today, Building Tomorrow.&rdquo;</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer Quick Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Learning Journey</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">
+          &copy; <span id="current-year"></span> Mohamed Ahmed Elazab. All rights reserved.
+        </p>
+        <a href="#home" class="back-to-top" id="back-to-top" aria-label="Back to top of page">
+          <span>Back to Top</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PROJECT DETAILS MODAL
+  ========================================================= -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="document">
+      <button type="button" class="modal__close" id="modal-close" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <span class="modal__status" id="modal-status"></span>
+      <h3 class="modal__title" id="modal-title"></h3>
+      <p class="modal__description" id="modal-description"></p>
+      <div class="modal__section">
+        <h4 class="modal__label">Technologies</h4>
+        <div class="modal__tags" id="modal-tags"></div>
+      </div>
+      <div class="modal__section">
+        <h4 class="modal__label">Key Highlights</h4>
+        <ul class="modal__highlights" id="modal-highlights"></ul>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--secondary btn--sm" data-modal-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification for Placeholder Links & Actions -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Main JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

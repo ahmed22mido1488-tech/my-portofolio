@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arduino Smart Obstacle-Avoiding Car | Mohamed Ahmed Elazab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .sim-wrap { padding-block: 2.5rem 4rem; }
+    .sim-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    .sim-card { padding: 1.5rem; display: grid; gap: 1.15rem; }
+    #car-canvas { width: 100%; max-width: 760px; height: auto; margin-inline: auto; background: #070b14; border: 2px solid var(--border-strong); border-radius: var(--radius-md); cursor: crosshair; }
+    .sim-hud { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; font-family: var(--font-mono); font-size: 0.88rem; }
+    .hud-pill { padding: 0.42rem 0.85rem; border-radius: var(--radius-sm); background: var(--bg-secondary); border: 1px solid var(--border-subtle); }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="container sim-wrap">
+    <div class="sim-topbar">
+      <div>
+        <span class="section-eyebrow">Interactive Hardware Simulation &bull; Arduino &amp; C++</span>
+        <h1 class="section-title">Arduino Obstacle-Avoiding Smart Car</h1>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch Theme" title="Toggle Theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn--secondary btn--sm">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+
+    <section class="card sim-card">
+      <div class="sim-hud">
+        <span class="hud-pill">Ultrasonic Sensor: <strong id="sensor-dist">-- cm</strong></span>
+        <span class="hud-pill">Motor State: <strong id="motor-state">FORWARD</strong></span>
+        <button type="button" class="btn btn--primary btn--sm" id="toggle-sim">Pause</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="reset-obstacles">Reset Obstacles</button>
+      </div>
+      <canvas id="car-canvas" width="760" height="420" aria-label="Arduino smart car simulation arena"></canvas>
+      <p style="text-align:center; color:var(--text-secondary); font-size:0.9rem;">Click or tap anywhere inside the arena to drop new obstacles and watch the ultrasonic sensor steer the car around them.</p>
+    </section>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script>
+    "use strict";
+    const canvas = document.getElementById("car-canvas");
+    const ctx = canvas.getContext("2d");
+    const distEl = document.getElementById("sensor-dist");
+    const stateEl = document.getElementById("motor-state");
+    let running = true;
+
+    const car = { x: 140, y: 210, angle: 0, speed: 2.3, turnCooldown: 0 };
+    let obstacles = [
+      { x: 350, y: 180, r: 30 },
+      { x: 540, y: 260, r: 34 },
+      { x: 480, y: 110, r: 26 }
+    ];
+
+    const rayDistance = () => {
+      const maxRange = 140;
+      for (let d = 18; d <= maxRange; d += 4) {
+        const px = car.x + Math.cos(car.angle) * d;
+        const py = car.y + Math.sin(car.angle) * d;
+        if (px < 20 || px > canvas.width - 20 || py < 20 || py > canvas.height - 20) return d;
+        for (const obs of obstacles) {
+          if (Math.hypot(px - obs.x, py - obs.y) <= obs.r + 14) return d;
+        }
+      }
+      return maxRange;
+    };
+
+    const tick = () => {
+      if (running) {
+        const dist = rayDistance();
+        distEl.textContent = `${Math.round(dist)} cm`;
+        if (dist < 78 || car.turnCooldown > 0) {
+          stateEl.textContent = "AVOIDING OBSTACLE (TURNING)";
+          car.angle += 0.085;
+          car.x -= Math.cos(car.angle) * 0.4;
+          car.y -= Math.sin(car.angle) * 0.4;
+          if (car.turnCooldown === 0) car.turnCooldown = 14;
+          else car.turnCooldown--;
+        } else {
+          stateEl.textContent = "FORWARD";
+          car.x += Math.cos(car.angle) * car.speed;
+          car.y += Math.sin(car.angle) * car.speed;
+        }
+        car.x = Math.max(26, Math.min(canvas.width - 26, car.x));
+        car.y = Math.max(26, Math.min(canvas.height - 26, car.y));
+      }
+
+      ctx.fillStyle = "#070b14";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Obstacles
+      obstacles.forEach((o) => {
+        ctx.fillStyle = "rgba(245, 158, 11, 0.24)";
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      });
+
+      // Ultrasonic cone
+      const d = rayDistance();
+      ctx.save();
+      ctx.translate(car.x, car.y);
+      ctx.rotate(car.angle);
+      ctx.fillStyle = d < 78 ? "rgba(239,68,68,0.2)" : "rgba(6,182,212,0.16)";
+      ctx.beginPath();
+      ctx.moveTo(16, 0);
+      ctx.arc(16, 0, d, -0.26, 0.26);
+      ctx.closePath();
+      ctx.fill();
+
+      // Car body
+      ctx.fillStyle = "#10b981";
+      ctx.strokeStyle = "#6ee7b7";
+      ctx.lineWidth = 2;
+      ctx.fillRect(-20, -13, 40, 26);
+      ctx.strokeRect(-20, -13, 40, 26);
+      ctx.fillStyle = "#06b6d4";
+      ctx.fillRect(16, -7, 6, 14);
+      ctx.restore();
+
+      requestAnimationFrame(tick);
+    };
+
+    canvas.addEventListener("click", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const sx = canvas.width / rect.width;
+      const sy = canvas.height / rect.height;
+      obstacles.push({ x: (e.clientX - rect.left) * sx, y: (e.clientY - rect.top) * sy, r: 24 });
+    });
+
+    document.getElementById("toggle-sim").addEventListener("click", (e) => {
+      running = !running;
+      e.target.textContent = running ? "Pause" : "Resume";
+    });
+
+    document.getElementById("reset-obstacles").addEventListener("click", () => {
+      obstacles = [{ x: 350, y: 180, r: 30 }, { x: 540, y: 260, r: 34 }, { x: 480, y: 110, r: 26 }];
+    });
+
+    tick();
+  </script>
+</body>
+</html>

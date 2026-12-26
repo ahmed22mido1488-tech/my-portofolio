@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Games Arcade | Mohamed Ahmed Elazab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .arcade-wrap { padding-block: 2.5rem 4rem; }
+    .arcade-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
+    .arcade-tabs { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.5rem; }
+    .game-panel { display: none; padding: clamp(1.25rem, 3vw, 2rem); }
+    .game-panel.active { display: block; }
+    .game-hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; margin-bottom: 1.25rem; }
+    .hud-stats { display: flex; flex-wrap: wrap; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.88rem; }
+    .hud-pill { padding: 0.4rem 0.85rem; border-radius: var(--radius-sm); background: var(--bg-secondary); border: 1px solid var(--border-subtle); }
+    .snake-stage { display: grid; justify-items: center; gap: 1rem; }
+    #snake-canvas { width: min(100%, 400px); aspect-ratio: 1 / 1; background: #070a12; border: 2px solid var(--border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-glow); }
+    .dpad { display: grid; grid-template-columns: repeat(3, 52px); gap: 6px; }
+    .dpad button { height: 46px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg-secondary); font-weight: 700; cursor: pointer; }
+    .dpad button:active { background: var(--accent-blue); color: #fff; }
+    .ttt-board { display: grid; grid-template-columns: repeat(3, minmax(78px, 104px)); gap: 10px; justify-content: center; margin-block: 1.25rem; }
+    .ttt-cell { aspect-ratio: 1 / 1; font-family: var(--font-display); font-size: 2rem; font-weight: 800; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: var(--bg-secondary); cursor: pointer; transition: transform var(--transition-fast), border-color var(--transition-fast); }
+    .ttt-cell:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent-cyan); }
+    .ttt-cell.is-x { color: var(--accent-cyan); }
+    .ttt-cell.is-o { color: var(--accent-purple); }
+    .memory-grid { display: grid; grid-template-columns: repeat(4, minmax(64px, 110px)); gap: 10px; justify-content: center; margin-block: 1.25rem; }
+    .mem-card { aspect-ratio: 1 / 1; border-radius: var(--radius-md); border: 1px solid var(--border-strong); background: var(--bg-secondary); font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: transform var(--transition-fast), background-color var(--transition-fast); }
+    .mem-card.flipped { background: rgba(59, 130, 246, 0.2); border-color: var(--accent-cyan); color: var(--text-primary); }
+    .mem-card.matched { background: rgba(16, 185, 129, 0.22); border-color: var(--accent-emerald); color: var(--accent-emerald); }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="container arcade-wrap">
+    <div class="arcade-topbar">
+      <div>
+        <span class="section-eyebrow">Interactive Project &bull; HTML5 / CSS3 / JS</span>
+        <h1 class="section-title">JavaScript Games Arcade</h1>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch Theme" title="Toggle Theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn--secondary btn--sm">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+
+    <div class="arcade-tabs" role="tablist" aria-label="Choose a game">
+      <button type="button" class="filter-btn active" data-game-tab="snake">1. Cyber Snake</button>
+      <button type="button" class="filter-btn" data-game-tab="tictactoe">2. Tic-Tac-Toe (vs Bot)</button>
+      <button type="button" class="filter-btn" data-game-tab="memory">3. Code Memory Match</button>
+    </div>
+
+    <!-- Game 1: Snake -->
+    <section class="card game-panel active" id="panel-snake">
+      <div class="game-hud">
+        <div class="hud-stats">
+          <span class="hud-pill">Score: <strong id="snake-score">0</strong></span>
+          <span class="hud-pill">Best: <strong id="snake-best">0</strong></span>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm" id="snake-start">Start / Restart</button>
+      </div>
+      <div class="snake-stage">
+        <canvas id="snake-canvas" width="400" height="400" aria-label="Snake game board"></canvas>
+        <p style="font-size:0.86rem; color:var(--text-secondary);">Use Arrow Keys, WASD, or the controls below to steer.</p>
+        <div class="dpad" aria-label="Direction controls">
+          <span></span>
+          <button type="button" data-dir="UP" aria-label="Move Up">&uarr;</button>
+          <span></span>
+          <button type="button" data-dir="LEFT" aria-label="Move Left">&larr;</button>
+          <button type="button" data-dir="DOWN" aria-label="Move Down">&darr;</button>
+          <button type="button" data-dir="RIGHT" aria-label="Move Right">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game 2: Tic-Tac-Toe -->
+    <section class="card game-panel" id="panel-tictactoe">
+      <div class="game-hud">
+        <div class="hud-stats">
+          <span class="hud-pill" id="ttt-status">Your Turn (X)</span>
+          <span class="hud-pill">Wins: <strong id="ttt-wins">0</strong></span>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm" id="ttt-reset">New Round</button>
+      </div>
+      <div class="ttt-board" id="ttt-board" aria-label="Tic Tac Toe board"></div>
+    </section>
+
+    <!-- Game 3: Memory Match -->
+    <section class="card game-panel" id="panel-memory">
+      <div class="game-hud">
+        <div class="hud-stats">
+          <span class="hud-pill">Moves: <strong id="mem-moves">0</strong></span>
+          <span class="hud-pill">Matches: <strong id="mem-matches">0</strong> / 6</span>
+        </div>
+        <button type="button" class="btn btn--primary btn--sm" id="mem-reset">Shuffle Deck</button>
+      </div>
+      <div class="memory-grid" id="memory-grid" aria-label="Memory match cards"></div>
+    </section>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script>
+    "use strict";
+    // Tabs
+    document.querySelectorAll("[data-game-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-game-tab]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".game-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("panel-" + btn.dataset.gameTab).classList.add("active");
+      });
+    });
+
+    // 1. Cyber Snake
+    (() => {
+      const canvas = document.getElementById("snake-canvas");
+      const ctx = canvas.getContext("2d");
+      const scoreEl = document.getElementById("snake-score");
+      const bestEl = document.getElementById("snake-best");
+      const startBtn = document.getElementById("snake-start");
+      const grid = 20;
+      const cell = canvas.width / grid;
+      let snake, dir, nextDir, food, score, best = 0, loopId = null;
+
+      const spawnFood = () => {
+        do {
+          food = { x: Math.floor(Math.random() * grid), y: Math.floor(Math.random() * grid) };
+        } while (snake.some((s) => s.x === food.x && s.y === food.y));
+      };
+
+      const draw = () => {
+        ctx.fillStyle = "#070a12";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "rgba(148,163,184,0.06)";
+        for (let i = 0; i < grid; i++) {
+          ctx.beginPath(); ctx.moveTo(i * cell, 0); ctx.lineTo(i * cell, canvas.height); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, i * cell); ctx.lineTo(canvas.width, i * cell); ctx.stroke();
+        }
+        ctx.fillStyle = "#8b5cf6";
+        ctx.beginPath();
+        ctx.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+
+        snake.forEach((seg, idx) => {
+          ctx.fillStyle = idx === 0 ? "#06b6d4" : "#3b82f6";
+          ctx.fillRect(seg.x * cell + 2, seg.y * cell + 2, cell - 4, cell - 4);
+        });
+      };
+
+      const step = () => {
+        dir = nextDir;
+        const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+        if (head.x < 0 || head.y < 0 || head.x >= grid || head.y >= grid || snake.some((s) => s.x === head.x && s.y === head.y)) {
+          clearInterval(loopId);
+          loopId = null;
+          ctx.fillStyle = "rgba(7,10,18,0.72)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#f1f5f9";
+          ctx.font = "bold 24px Poppins, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("Game Over! Press Restart", canvas.width / 2, canvas.height / 2);
+          return;
+        }
+        snake.unshift(head);
+        if (head.x === food.x && head.y === food.y) {
+          score += 10;
+          if (score > best) best = score;
+          scoreEl.textContent = score;
+          bestEl.textContent = best;
+          spawnFood();
+        } else {
+          snake.pop();
+        }
+        draw();
+      };
+
+      const start = () => {
+        snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+        dir = { x: 1, y: 0 };
+        nextDir = { x: 1, y: 0 };
+        score = 0;
+        scoreEl.textContent = "0";
+        spawnFood();
+        draw();
+        if (loopId) clearInterval(loopId);
+        loopId = setInterval(step, 125);
+      };
+
+      const setDirection = (name) => {
+        if (name === "UP" && dir.y !== 1) nextDir = { x: 0, y: -1 };
+        if (name === "DOWN" && dir.y !== -1) nextDir = { x: 0, y: 1 };
+        if (name === "LEFT" && dir.x !== 1) nextDir = { x: -1, y: 0 };
+        if (name === "RIGHT" && dir.x !== -1) nextDir = { x: 1, y: 0 };
+      };
+
+      document.addEventListener("keydown", (e) => {
+        const keyMap = { ArrowUp: "UP", w: "UP", W: "UP", ArrowDown: "DOWN", s: "DOWN", S: "DOWN", ArrowLeft: "LEFT", a: "LEFT", A: "LEFT", ArrowRight: "RIGHT", d: "RIGHT", D: "RIGHT" };
+        if (keyMap[e.key] && document.getElementById("panel-snake").classList.contains("active")) {
+          e.preventDefault();
+          setDirection(keyMap[e.key]);
+        }
+      });
+
+      document.querySelectorAll("[data-dir]").forEach((b) => b.addEventListener("click", () => setDirection(b.dataset.dir)));
+      startBtn.addEventListener("click", start);
+      start();
+    })();
+
+    // 2. Tic-Tac-Toe
+    (() => {
+      const boardEl = document.getElementById("ttt-board");
+      const statusEl = document.getElementById("ttt-status");
+      const winsEl = document.getElementById("ttt-wins");
+      const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      let cells = Array(9).fill("");
+      let over = false;
+      let wins = 0;
+
+      const checkWinner = () => {
+        for (const [a,b,c] of lines) {
+          if (cells[a] && cells[a] === cells[b] && cells[a] === cells[c]) return cells[a];
+        }
+        return cells.every(Boolean) ? "DRAW" : null;
+      };
+
+      const render = () => {
+        boardEl.replaceChildren();
+        cells.forEach((val, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ttt-cell" + (val === "X" ? " is-x" : val === "O" ? " is-o" : "");
+          btn.textContent = val;
+          btn.disabled = Boolean(val) || over;
+          btn.setAttribute("aria-label", `Square ${idx + 1} ${val || "empty"}`);
+          btn.addEventListener("click", () => playerMove(idx));
+          boardEl.appendChild(btn);
+        });
+      };
+
+      const botMove = () => {
+        const empty = cells.map((v, i) => (v === "" ? i : -1)).filter((i) => i !== -1);
+        if (!empty.length || over) return;
+        const pick = empty.includes(4) ? 4 : empty[Math.floor(Math.random() * empty.length)];
+        cells[pick] = "O";
+        const res = checkWinner();
+        if (res === "O") { over = true; statusEl.textContent = "Bot (O) Wins!"; }
+        else if (res === "DRAW") { over = true; statusEl.textContent = "Draw Game!"; }
+        else { statusEl.textContent = "Your Turn (X)"; }
+        render();
+      };
+
+      const playerMove = (idx) => {
+        if (cells[idx] || over) return;
+        cells[idx] = "X";
+        const res = checkWinner();
+        if (res === "X") { over = true; wins++; winsEl.textContent = wins; statusEl.textContent = "You Win!"; render(); return; }
+        if (res === "DRAW") { over = true; statusEl.textContent = "Draw Game!"; render(); return; }
+        statusEl.textContent = "Bot thinking...";
+        render();
+        setTimeout(botMove, 260);
+      };
+
+      const reset = () => { cells = Array(9).fill(""); over = false; statusEl.textContent = "Your Turn (X)"; render(); };
+      document.getElementById("ttt-reset").addEventListener("click", reset);
+      reset();
+    })();
+
+    // 3. Memory Match
+    (() => {
+      const gridEl = document.getElementById("memory-grid");
+      const movesEl = document.getElementById("mem-moves");
+      const matchesEl = document.getElementById("mem-matches");
+      const tokens = ["PY", "C++", "JS", "AI", "CV", "MCU"];
+      let deck = [], flipped = [], moves = 0, matches = 0, locked = false;
+
+      const setup = () => {
+        deck = [...tokens, ...tokens].sort(() => Math.random() - 0.5);
+        flipped = []; moves = 0; matches = 0; locked = false;
+        movesEl.textContent = "0"; matchesEl.textContent = "0";
+        gridEl.replaceChildren();
+        deck.forEach((label, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mem-card";
+          btn.dataset.idx = idx;
+          btn.dataset.val = label;
+          btn.textContent = "?";
+          btn.addEventListener("click", () => flip(btn));
+          gridEl.appendChild(btn);
+        });
+      };
+
+      const flip = (card) => {
+        if (locked || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+        card.classList.add("flipped");
+        card.textContent = card.dataset.val;
+        flipped.push(card);
+        if (flipped.length === 2) {
+          moves++; movesEl.textContent = moves;
+          const [a, b] = flipped;
+          if (a.dataset.val === b.dataset.val) {
+            a.classList.add("matched"); b.classList.add("matched");
+            matches++; matchesEl.textContent = matches;
+            flipped = [];
+          } else {
+            locked = true;
+            setTimeout(() => {
+              a.classList.remove("flipped"); b.classList.remove("flipped");
+              a.textContent = "?"; b.textContent = "?";
+              flipped = []; locked = false;
+            }, 650);
+          }
+        }
+      };
+
+      document.getElementById("mem-reset").addEventListener("click", setup);
+      setup();
+    })();
+  </script>
+</body>
+</html>

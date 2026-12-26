@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Hand Tracking Demo | Mohamed Ahmed Elazab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .cv-wrap { padding-block: 2.5rem 4rem; }
+    .cv-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    .cv-card { padding: 1.5rem; display: grid; gap: 1rem; justify-items: center; }
+    #hand-canvas { width: 100%; max-width: 720px; height: auto; background: #070b14; border: 2px solid var(--border-strong); border-radius: var(--radius-md); touch-action: none; }
+    .cv-controls { display: flex; flex-wrap: wrap; gap: 0.65rem; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="container cv-wrap">
+    <div class="cv-topbar">
+      <div>
+        <span class="section-eyebrow">Interactive Computer Vision Demo &bull; Python / OpenCV / MediaPipe</span>
+        <h1 class="section-title">Hand Landmark Tracking Visualizer</h1>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch Theme" title="Toggle Theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn--secondary btn--sm">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+
+    <section class="card cv-card">
+      <div class="cv-controls">
+        <button type="button" class="filter-btn active" data-pose="open">Open Palm</button>
+        <button type="button" class="filter-btn" data-pose="peace">Peace Sign</button>
+        <button type="button" class="filter-btn" data-pose="fist">Closed Fist</button>
+        <button type="button" class="btn btn--primary btn--sm" id="cam-btn">Enable Webcam Feed</button>
+      </div>
+      <video id="cam-video" playsinline muted hidden></video>
+      <canvas id="hand-canvas" width="720" height="420" aria-label="21-point hand landmark tracking demo"></canvas>
+      <p style="color:var(--text-secondary); font-size:0.9rem; text-align:center;">
+        Move your mouse or finger across the canvas to track the 21 MediaPipe-style hand landmarks in real time, or enable your webcam preview.
+      </p>
+    </section>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script>
+    "use strict";
+    const canvas = document.getElementById("hand-canvas");
+    const ctx = canvas.getContext("2d");
+    const video = document.getElementById("cam-video");
+    let pointer = { x: 360, y: 240 };
+    let pose = "open";
+    let camActive = false;
+
+    const fingerOffsets = {
+      open:  [[-75,-20,-105,-55],[-35,-85,-50,-145],[0,-95,0,-160],[35,-85,50,-145],[70,-65,90,-115]],
+      peace: [[-50,-15,-30,-35],[-25,-85,-35,-150],[25,-85,35,-150],[30,-20,25,-15],[55,-15,45,-10]],
+      fist:  [[-45,-10,-20,-20],[-25,-25,-20,-15],[0,-30,0,-18],[25,-25,20,-15],[50,-20,40,-10]]
+    };
+
+    const draw = () => {
+      if (camActive && video.readyState >= 2) {
+        ctx.save();
+        ctx.translate(canvas.width, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
+        ctx.fillStyle = "rgba(7,11,20,0.28)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      } else {
+        ctx.fillStyle = "#070b14";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      const wrist = { x: pointer.x, y: pointer.y + 65 };
+      const fingers = fingerOffsets[pose];
+
+      fingers.forEach(([kx, ky, tx, ty]) => {
+        const mcp = { x: pointer.x + kx * 0.65, y: pointer.y + ky * 0.45 };
+        const pip = { x: pointer.x + kx, y: pointer.y + ky };
+        const tip = { x: pointer.x + tx, y: pointer.y + ty };
+        const pts = [wrist, mcp, pip, tip];
+        ctx.strokeStyle = "#06b6d4";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+        ctx.stroke();
+
+        pts.forEach((p, i) => {
+          ctx.fillStyle = i === 3 ? "#8b5cf6" : "#3b82f6";
+          ctx.beginPath(); ctx.arc(p.x, p.y, i === 0 ? 6 : 4.5, 0, Math.PI * 2); ctx.fill();
+        });
+      });
+
+      ctx.fillStyle = "#06b6d4";
+      ctx.font = "600 13px JetBrains Mono, monospace";
+      ctx.fillText(`LANDMARKS: 21 | POSE: ${pose.toUpperCase()} | WRIST: (${Math.round(wrist.x)}, ${Math.round(wrist.y)})`, 18, 28);
+      requestAnimationFrame(draw);
+    };
+
+    const updatePointer = (clientX, clientY) => {
+      const r = canvas.getBoundingClientRect();
+      pointer.x = (clientX - r.left) * (canvas.width / r.width);
+      pointer.y = (clientY - r.top) * (canvas.height / r.height);
+    };
+    canvas.addEventListener("mousemove", (e) => updatePointer(e.clientX, e.clientY));
+    canvas.addEventListener("touchmove", (e) => { e.preventDefault(); updatePointer(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+
+    document.querySelectorAll("[data-pose]").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("[data-pose]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        pose = b.dataset.pose;
+      });
+    });
+
+    document.getElementById("cam-btn").addEventListener("click", async (e) => {
+      if (camActive) {
+        video.srcObject?.getTracks().forEach((t) => t.stop());
+        camActive = false;
+        e.target.textContent = "Enable Webcam Feed";
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        await video.play();
+        camActive = true;
+        e.target.textContent = "Stop Webcam";
+      } catch {
+        e.target.textContent = "Webcam Unavailable (Using Canvas)";
+      }
+    });
+
+    draw();
+  </script>
+</body>
+</html>

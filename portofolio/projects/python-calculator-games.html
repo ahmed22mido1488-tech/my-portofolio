@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Calculator &amp; Games | Mohamed Ahmed Elazab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .runner-wrap { padding-block: 2.5rem 4rem; }
+    .runner-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.75rem; }
+    .runner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; }
+    .calc-box { padding: 1.5rem; }
+    .calc-screen { width: 100%; padding: 1rem; margin-bottom: 1rem; border-radius: var(--radius-sm); background: var(--bg-secondary); border: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: 1.5rem; text-align: right; color: var(--accent-cyan); }
+    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+    .calc-btn { min-height: 48px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); background: var(--bg-secondary); font-family: var(--font-mono); font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: transform var(--transition-fast), border-color var(--transition-fast); }
+    .calc-btn:hover { transform: translateY(-1px); border-color: var(--accent-cyan); }
+    .calc-btn--op { color: var(--accent-cyan); }
+    .calc-btn--eq { background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan)); color: #fff; border: none; }
+    .mini-game { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+    .rps-btns { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .status-box { padding: 0.9rem 1rem; border-radius: var(--radius-sm); background: var(--bg-secondary); border: 1px solid var(--border-subtle); font-family: var(--font-mono); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <main class="container runner-wrap">
+    <div class="runner-topbar">
+      <div>
+        <span class="section-eyebrow">Interactive Web Port &bull; Python Fundamentals</span>
+        <h1 class="section-title">Python Calculator &amp; Games</h1>
+      </div>
+      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch Theme" title="Toggle Theme">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path></svg>
+        </button>
+        <a href="../index.html#projects" class="btn btn--secondary btn--sm">&larr; Back to Portfolio</a>
+      </div>
+    </div>
+
+    <div class="runner-grid">
+      <!-- Calculator -->
+      <section class="card calc-box" aria-label="Interactive Calculator">
+        <h2 class="about__subheading">Interactive Calculator</h2>
+        <input type="text" class="calc-screen" id="calc-display" value="0" readonly aria-label="Calculator display" />
+        <div class="calc-keys" id="calc-keys">
+          <button type="button" class="calc-btn calc-btn--op" data-val="C">C</button>
+          <button type="button" class="calc-btn calc-btn--op" data-val="DEL">DEL</button>
+          <button type="button" class="calc-btn calc-btn--op" data-val="%">%</button>
+          <button type="button" class="calc-btn calc-btn--op" data-val="/">/</button>
+          <button type="button" class="calc-btn" data-val="7">7</button>
+          <button type="button" class="calc-btn" data-val="8">8</button>
+          <button type="button" class="calc-btn" data-val="9">9</button>
+          <button type="button" class="calc-btn calc-btn--op" data-val="*">*</button>
+          <button type="button" class="calc-btn" data-val="4">4</button>
+          <button type="button" class="calc-btn" data-val="5">5</button>
+          <button type="button" class="calc-btn" data-val="6">6</button>
+          <button type="button" class="calc-btn calc-btn--op" data-val="-">-</button>
+          <button type="button" class="calc-btn" data-val="1">1</button>
+          <button type="button" class="calc-btn" data-val="2">2</button>
+          <button type="button" class="calc-btn" data-val="3">3</button>
+          <button type="button" class="calc-btn calc-btn--op" data-val="+">+</button>
+          <button type="button" class="calc-btn" data-val="0">0</button>
+          <button type="button" class="calc-btn" data-val=".">.</button>
+          <button type="button" class="calc-btn calc-btn--eq" style="grid-column:span 2;" data-val="=">=</button>
+        </div>
+      </section>
+
+      <!-- Number Guessing Game -->
+      <section class="card mini-game" aria-label="Number Guessing Game">
+        <h2 class="about__subheading">Number Guessing Game (1&ndash;100)</h2>
+        <p style="color:var(--text-secondary); font-size:0.92rem;">Guess the secret number picked by the computer in as few tries as possible.</p>
+        <div style="display:flex; gap:0.6rem;">
+          <input type="number" id="guess-input" class="form-control" min="1" max="100" placeholder="Enter 1 - 100" />
+          <button type="button" class="btn btn--primary btn--sm" id="guess-btn">Guess</button>
+        </div>
+        <div class="status-box" id="guess-feedback">Attempts: 0 &bull; Enter a number to start!</div>
+        <button type="button" class="btn btn--ghost btn--sm" id="guess-reset">New Secret Number</button>
+      </section>
+
+      <!-- Rock Paper Scissors -->
+      <section class="card mini-game" aria-label="Rock Paper Scissors Game">
+        <h2 class="about__subheading">Rock, Paper, Scissors</h2>
+        <p style="color:var(--text-secondary); font-size:0.92rem;">Choose your move to challenge the computer.</p>
+        <div class="rps-btns">
+          <button type="button" class="btn btn--secondary btn--sm" data-rps="Rock">Rock</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-rps="Paper">Paper</button>
+          <button type="button" class="btn btn--secondary btn--sm" data-rps="Scissors">Scissors</button>
+        </div>
+        <div class="status-box" id="rps-result">You: 0 | Computer: 0 &mdash; Make a move!</div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/script.js"></script>
+  <script>
+    "use strict";
+    // Safe Calculator Evaluator (supports +, -, *, /, %)
+    (() => {
+      const display = document.getElementById("calc-display");
+      let expr = "";
+      const compute = (input) => {
+        const tokens = input.match(/(\d+(?:\.\d+)?|[+\-*/%])/g);
+        if (!tokens) return "0";
+        let stack = [];
+        let i = 0;
+        while (i < tokens.length) {
+          const t = tokens[i];
+          if ((t === "*" || t === "/" || t === "%") && stack.length && i + 1 < tokens.length) {
+            const left = parseFloat(stack.pop());
+            const right = parseFloat(tokens[++i]);
+            if (t === "/" && right === 0) return "Error";
+            stack.push(t === "*" ? left * right : t === "/" ? left / right : left % right);
+          } else {
+            stack.push(t);
+          }
+          i++;
+        }
+        let result = parseFloat(stack[0]);
+        if (Number.isNaN(result)) return "Error";
+        for (let j = 1; j < stack.length; j += 2) {
+          const op = stack[j];
+          const val = parseFloat(stack[j + 1]);
+          if (Number.isNaN(val)) break;
+          result = op === "+" ? result + val : result - val;
+        }
+        return String(Number(result.toFixed(8)));
+      };
+
+      document.getElementById("calc-keys").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-val]");
+        if (!btn) return;
+        const val = btn.dataset.val;
+        if (val === "C") { expr = ""; display.value = "0"; return; }
+        if (val === "DEL") { expr = expr.slice(0, -1); display.value = expr || "0"; return; }
+        if (val === "=") { expr = compute(expr); display.value = expr; if (expr === "Error") expr = ""; return; }
+        expr += val;
+        display.value = expr;
+      });
+    })();
+
+    // Number Guessing Game
+    (() => {
+      let secret = Math.floor(Math.random() * 100) + 1;
+      let tries = 0;
+      const input = document.getElementById("guess-input");
+      const fb = document.getElementById("guess-feedback");
+      document.getElementById("guess-btn").addEventListener("click", () => {
+        const n = Number(input.value);
+        if (!n || n < 1 || n > 100) { fb.textContent = "Please enter a number between 1 and 100."; return; }
+        tries++;
+        if (n === secret) fb.textContent = `Correct! ${secret} in ${tries} attempt(s)!`;
+        else fb.textContent = `Attempts: ${tries} — Too ${n < secret ? "LOW" : "HIGH"}! Try again.`;
+      });
+      document.getElementById("guess-reset").addEventListener("click", () => {
+        secret = Math.floor(Math.random() * 100) + 1;
+        tries = 0;
+        input.value = "";
+        fb.textContent = "Attempts: 0 • New secret number ready!";
+      });
+    })();
+
+    // Rock Paper Scissors
+    (() => {
+      const choices = ["Rock", "Paper", "Scissors"];
+      let uScore = 0, cScore = 0;
+      const out = document.getElementById("rps-result");
+      document.querySelectorAll("[data-rps]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const user = btn.dataset.rps;
+          const comp = choices[Math.floor(Math.random() * 3)];
+          let msg = "Draw!";
+          if ((user === "Rock" && comp === "Scissors") || (user === "Paper" && comp === "Rock") || (user === "Scissors" && comp === "Paper")) {
+            uScore++; msg = "You Win!";
+          } else if (user !== comp) {
+            cScore++; msg = "Computer Wins!";
+          }
+          out.textContent = `You: ${uScore} | Computer: ${cScore} — ${user} vs ${comp} (${msg})`;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
